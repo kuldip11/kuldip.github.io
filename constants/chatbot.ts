@@ -2,7 +2,7 @@ import { FEATURE_FLAGS } from '@/constants/config/feature-flags.constants';
 import { articles } from '@/constants/data/articles.constants';
 import { experience } from '@/constants/data/experience.constants';
 import { projects } from '@/constants/data/projects';
-import { stack } from '@/constants/data/skills.constants';
+import { RESUME_PAGE_CONTENT, RESUME_SKILLS } from '@/constants/pages/resume.constants';
 
 import { servoraLinks, siteConfig } from './site';
 
@@ -36,7 +36,9 @@ export const chatbotKnowledge = JSON.stringify(
     },
     experience,
     projects,
-    stack,
+    summary: RESUME_PAGE_CONTENT.summary,
+    education: RESUME_PAGE_CONTENT.education,
+    skills: RESUME_SKILLS,
     articles: FEATURE_FLAGS.articles
       ? articles.map(({ slug, title, description }) => ({ slug, title, description }))
       : [],

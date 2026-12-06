@@ -19,7 +19,7 @@ export const ProjectHero = ({ project }: { project: ProjectDefinition }) => {
           <p className="mt-6 text-[12px] font-bold tracking-[.14em] text-secondary uppercase">{caseStudy.eyebrow}</p>
           <h1
             aria-label={project.seoTitle}
-            className="mt-3 max-w-[760px] text-[clamp(2.5rem,6.2vw,6rem)] leading-[.94] font-semibold tracking-[-.065em] text-foreground"
+            className="mt-3 max-w-[760px] text-[clamp(2.25rem,5.25vw,4rem)] leading-[1.04] font-semibold tracking-[-.05em] text-foreground"
           >
             {project.name}
           </h1>

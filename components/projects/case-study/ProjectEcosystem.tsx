@@ -10,7 +10,7 @@ export const ProjectEcosystem = ({ ecosystem }: { ecosystem?: ProjectEcosystemDe
       <div className="grid gap-10 lg:grid-cols-[.72fr_1.28fr] lg:items-start lg:gap-16">
         <div>
           <p className="text-[12px] font-bold tracking-[.14em] text-secondary uppercase">{ecosystem.eyebrow}</p>
-          <h2 className="mt-3 text-[clamp(2.2rem,4vw,3.8rem)] leading-[1.03] font-semibold tracking-[-.05em] text-foreground">
+          <h2 className="mt-3 text-[clamp(1.75rem,3vw,2.625rem)] leading-[1.03] font-semibold tracking-[-.05em] text-foreground">
             {ecosystem.title}
           </h2>
           <p className="mt-5 text-[15px] leading-[1.75] text-foreground-secondary">{ecosystem.copy}</p>

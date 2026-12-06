@@ -1,3 +1,4 @@
+import { yearsOfExperience } from '@/constants/data/experience.constants';
 import { ROUTES } from '@/constants/routes';
 import { siteConfig } from '@/constants/site';
 
@@ -14,8 +15,12 @@ export const HOME_PAGE_CONTENT = {
     portraitAlt: `${siteConfig.name}, ${siteConfig.role}`,
     locationLabel: `Based in ${siteConfig.location}`,
   },
+  about: {
+    title: 'Clear interfaces for complex workflows.',
+    actionLabel: 'Read more about me',
+  },
   capabilities: {
-    sectionLabel: 'Capabilities and tech stack',
+    sectionLabel: 'Capabilities',
     eyebrow: 'What I do',
     title: 'Engineering products beyond the component layer.',
     description:
@@ -23,7 +28,7 @@ export const HOME_PAGE_CONTENT = {
   },
   technology: {
     eyebrow: 'Technology',
-    title: 'A focused stack for modern product work.',
+    title: 'Frontend technology stack',
   },
   featured: {
     eyebrow: 'Featured Projects',
@@ -33,12 +38,9 @@ export const HOME_PAGE_CONTENT = {
     liveActionLabel: 'Open live product',
   },
   experience: {
-    eyebrow: 'Experience',
-    title: 'From shipping features to owning product architecture.',
-    description:
-      'My work has grown from frontend delivery into application architecture, product quality and end-to-end engineering ownership.',
-    actionLabel: 'View résumé',
-    actionHref: ROUTES.resume,
+    title: `${yearsOfExperience} years of frontend engineering.`,
+    actionLabel: 'Full experience in the résumé',
+    actionHref: ROUTES.resumeDownload,
   },
   approach: {
     eyebrow: 'How I work',
@@ -51,7 +53,7 @@ export const HOME_PAGE_CONTENT = {
 } as const;
 
 export const HOME_EXPERTISE = [
-  { label: '5+ years experience', icon: 'experience' },
+  { label: `${yearsOfExperience} years of experience`, icon: 'experience' },
   { label: 'React / Next.js', icon: 'react' },
   { label: 'Product architecture', icon: 'architecture' },
 ] as const;
@@ -100,29 +102,17 @@ export const HOME_PRINCIPLES = [
 export const HOME_TOOL_GROUPS = [
   {
     label: 'Frontend',
-    items: [
-      { name: 'React', slug: 'react' },
-      { name: 'Next.js', slug: 'nextdotjs' },
-      { name: 'TypeScript', slug: 'typescript' },
-      { name: 'JavaScript', slug: 'javascript' },
-      { name: 'Tailwind CSS', slug: 'tailwindcss' },
-    ],
+    icon: 'code',
+    items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind CSS'],
   },
   {
-    label: 'Platform',
-    items: [
-      { name: 'Node.js', slug: 'nodedotjs' },
-      { name: 'PostgreSQL', slug: 'postgresql' },
-      { name: 'Docker', slug: 'docker' },
-    ],
+    label: 'State, routing & forms',
+    icon: 'architecture',
+    items: ['Redux Toolkit', 'TanStack Query', 'TanStack Router', 'React Hook Form'],
   },
   {
-    label: 'Delivery & design',
-    items: [
-      { name: 'GitHub', slug: 'github' },
-      { name: 'Git', slug: 'git' },
-      { name: 'Vercel', slug: 'vercel' },
-      { name: 'Figma', slug: 'figma' },
-    ],
+    label: 'Testing & delivery',
+    icon: 'testing',
+    items: ['Vitest', 'Playwright', 'GitHub Actions'],
   },
 ] as const;

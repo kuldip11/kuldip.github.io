@@ -19,14 +19,14 @@ export const projects = [
     index: '01',
     slug: 'servora',
     name: 'Servora',
-    label: 'Full-stack product · Solo project',
+    label: 'Solo project · Deployed, pre-launch',
     category: 'SaaS / Restaurant POS',
     featured: true,
     mockVariant: 'saas',
     title: 'Servora — a multi-app restaurant operating system.',
     description:
-      'A production-minded restaurant platform spanning administration, POS, kitchen, waiter, customer ordering, marketing and a shared backend in one typed monorepo.',
-    stats: ['12 workspaces', '9 system roles', '78 migrations'],
+      'A deployed, pre-launch restaurant SaaS platform spanning administration, POS, kitchen, waiter, customer ordering, marketing and a shared backend in one typed monorepo.',
+    stats: ['12 workspaces', '9 system roles', '6 shared packages'],
     tags: ['React 19', 'TypeScript', 'PostgreSQL', 'Realtime', 'Multi-tenant', 'Bun'],
     seoTitle: 'Servora — Multi-App Restaurant POS Architecture Case Study',
     summary:
@@ -49,7 +49,7 @@ export const projects = [
         { value: '12', label: 'Monorepo workspaces', icon: '⌘' },
         { value: '6', label: 'Applications', icon: '▦' },
         { value: '9', label: 'System roles', icon: '♙' },
-        { value: '78', label: 'SQL migrations', icon: '◉' },
+        { value: '6', label: 'Shared packages', icon: '◉' },
         { value: 'Realtime', label: 'Order workflows', icon: 'ϟ' },
       ],
       navigation: projectNavigation,
@@ -215,6 +215,16 @@ export const projects = [
             'Order transitions are permission-aware and shared across the operational surfaces.',
             'The kitchen and waiter applications remain focused clients instead of alternative implementations of backend logic.',
             'Business context and branch selection are modeled as application state backed by tenant-aware APIs.',
+          ],
+        },
+        {
+          id: 'servora-concierge',
+          eyebrow: 'Customer QR ordering',
+          title: 'Servora Concierge',
+          copy: 'Servora Concierge is a read-only AI menu assistant. Diners can ask menu questions and see up to four live dish cards that open the existing customization flow.',
+          items: [
+            'The accessible chat sheet loads on demand.',
+            'Chat is scoped to the customer session, and closing the sheet cancels active requests.',
           ],
         },
         {

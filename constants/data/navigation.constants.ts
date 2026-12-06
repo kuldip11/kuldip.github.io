@@ -6,12 +6,11 @@ export const mainNavigation = [
   { label: 'Projects', href: ROUTES.projects },
   ...(FEATURE_FLAGS.articles ? [{ label: 'Articles', href: ROUTES.articles }] : []),
   { label: 'About', href: ROUTES.about },
-  { label: 'Résumé', href: ROUTES.resume },
 ] as const;
 
 export const footerNavigation = [
   { label: 'Projects', href: ROUTES.projects },
   ...(FEATURE_FLAGS.articles ? [{ label: 'Articles', href: ROUTES.articles }] : []),
   { label: 'About', href: ROUTES.about },
-  { label: 'Résumé', href: ROUTES.resume },
+  { label: 'Online résumé', href: ROUTES.resume },
 ] as const;

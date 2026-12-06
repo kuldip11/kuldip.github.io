@@ -20,8 +20,12 @@ describe('Header', () => {
     expect(screen.getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '/projects');
     expect(screen.getByRole('link', { name: 'Articles' })).toHaveAttribute('href', '/articles');
     expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
-    expect(screen.getByRole('link', { name: 'Résumé' })).toHaveAttribute('href', '/resume');
-    expect(screen.getByRole('link', { name: /Let's Connect/i })).toBeInTheDocument();
+    expect(
+      within(screen.getByRole('navigation', { name: 'Main navigation' })).queryByRole('link', { name: /résumé/i }),
+    ).not.toBeInTheDocument();
+    const download = screen.getByRole('link', { name: 'Download résumé' });
+    expect(download).toHaveAttribute('href', '/resume.pdf');
+    expect(download).toHaveAttribute('download');
   });
 
   it('highlights the navigation item for the current route', () => {

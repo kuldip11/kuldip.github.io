@@ -8,8 +8,7 @@ describe('Home page', () => {
     const { container } = render(<Home />);
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
     expect(container.querySelector('script[type="application/ld+json"]')?.textContent).toContain('ProfilePage');
-    expect(metadata.keywords).toContain('React');
-    expect(metadata.keywords).toContain('Senior React Developer');
-    expect(metadata.keywords).toContain('Performance Optimization');
+    expect(metadata.title).toEqual({ absolute: 'Kuldip Kumar Sah | Senior Frontend Engineer' });
+    expect(metadata.keywords).toBeUndefined();
   });
 });

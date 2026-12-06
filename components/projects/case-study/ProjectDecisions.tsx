@@ -6,7 +6,7 @@ export const ProjectDecisions = ({ decisions }: { decisions: readonly ProjectDec
     <p className="text-[12px] font-bold tracking-[.14em] text-primary uppercase">
       {PROJECT_DETAIL_CONTENT.decisionsTitle}
     </p>
-    <h2 className="mt-3 max-w-[760px] text-[clamp(2.2rem,4vw,3.8rem)] leading-[1.03] font-semibold tracking-[-.05em] text-foreground">
+    <h2 className="mt-3 max-w-[760px] text-[clamp(1.75rem,3vw,2.625rem)] leading-[1.03] font-semibold tracking-[-.05em] text-foreground">
       {PROJECT_DETAIL_CONTENT.decisionsHeading}
     </h2>
     <div className="mt-9 grid gap-5 lg:grid-cols-2">

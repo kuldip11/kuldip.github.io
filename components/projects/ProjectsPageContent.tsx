@@ -15,10 +15,10 @@ export const ProjectsPageContent = () => (
         <p className="text-[12px] font-bold tracking-[.16em] text-primary uppercase">{PROJECTS_PAGE_CONTENT.eyebrow}</p>
         <div className="mt-3 grid gap-7 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
           <div>
-            <h1 className="max-w-[800px] text-[clamp(2.5rem,7vw,6.6rem)] leading-[.94] font-semibold tracking-[-.065em] text-foreground">
+            <h1 className="max-w-[800px] text-[clamp(2.25rem,5.25vw,4rem)] leading-[1.04] font-semibold tracking-[-.05em] text-foreground">
               {PROJECTS_PAGE_CONTENT.title}
             </h1>
-            <h2 className="mt-5 text-[clamp(1.45rem,2.6vw,2.3rem)] font-medium tracking-[-.035em] text-foreground-secondary">
+            <h2 className="mt-5 text-[clamp(1.2rem,2.1vw,1.65rem)] font-medium tracking-[-.035em] text-foreground-secondary">
               {PROJECTS_PAGE_CONTENT.subtitle}
             </h2>
           </div>
@@ -38,7 +38,7 @@ export const ProjectsPageContent = () => (
                 <Badge>{PROJECTS_PAGE_CONTENT.featuredLabel}</Badge>
                 <span className="text-[12px] font-medium text-foreground-muted">{featuredProject.category}</span>
               </div>
-              <h2 className="mt-6 text-[clamp(2.5rem,5vw,4.8rem)] leading-[.96] font-semibold tracking-[-.06em] text-foreground">
+              <h2 className="mt-6 text-[clamp(1.75rem,3vw,2.625rem)] leading-tight font-semibold tracking-[-.06em] text-foreground">
                 {featuredProject.name}
               </h2>
               <p className="mt-5 max-w-[620px] text-[15px] leading-[1.72] text-foreground-secondary sm:text-[16px]">

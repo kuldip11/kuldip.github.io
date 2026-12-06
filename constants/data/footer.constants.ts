@@ -8,7 +8,7 @@ export const footerQuickLinks = [
   { label: 'Projects', href: ROUTES.projects },
   ...(FEATURE_FLAGS.articles ? [{ label: 'Articles', href: ROUTES.articles }] : []),
   { label: 'About', href: ROUTES.about },
-  { label: 'Résumé', href: ROUTES.resume },
+  { label: 'Online résumé', href: ROUTES.resume },
 ] as const satisfies readonly FooterLink[];
 
 export const footerFeaturedLinks = [
@@ -21,7 +21,7 @@ export const footerFeaturedLinks = [
 
 export const footerMoreLinks = [
   ...(FEATURE_FLAGS.articles ? [{ label: 'Articles', href: ROUTES.articles }] : []),
-  { label: 'Resume', href: ROUTES.resume },
+  { label: 'Online résumé', href: ROUTES.resume },
   { label: 'Download CV', href: ROUTES.resumeDownload, download: true },
   { label: 'Privacy Policy' },
   { label: 'Terms of Use' },

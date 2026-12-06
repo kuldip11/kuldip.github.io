@@ -19,10 +19,57 @@ test.describe('Home page', () => {
     await page.goto('/');
 
     await expect(page.locator('#work').getByText('Featured Projects', { exact: true })).toBeVisible();
-    await expect(page.locator('#experience').getByText('Experience', { exact: true })).toBeVisible();
+    const experience = page.locator('#experience');
+    await expect(experience.getByText('Experience', { exact: true })).toBeVisible();
+    await expect(experience.getByText(/duplicate API calls by 40%/)).toBeVisible();
+    await expect(experience.getByText(/Postik.*20\+ tables/)).toBeVisible();
+    await expect(page.locator('#education').getByText(/Asansol Engineering College/)).toBeVisible();
 
     await expect(page.getByRole('heading', { name: 'Engineering products beyond the component layer.' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'A focused stack for modern product work.' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Frontend technology stack' })).toBeVisible();
+  });
+
+  test('draws the experience line as the timeline scrolls into view', async ({ page }) => {
+    await page.goto('/');
+    const timeline = page.locator('#experience').getByRole('article').first().locator('..');
+    const trace = () => timeline.evaluate((element) => getComputedStyle(element, '::before').transform);
+
+    await expect.poll(trace).toBe('matrix(1, 0, 0, 0, 0, 0)');
+    await timeline.scrollIntoViewIfNeeded();
+    await expect.poll(trace).not.toBe('matrix(1, 0, 0, 0, 0, 0)');
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect.poll(trace).toBe('none');
+  });
+
+  test('shows the frontend stack with visible monochrome icons in both themes', async ({ page, request }) => {
+    await page.goto('/');
+    const tech = page.getByRole('region', { name: 'Frontend technology stack' });
+    expect(await tech.evaluate((section) => section.previousElementSibling?.id)).toBe('experience');
+    for (const name of [
+      'Redux Toolkit',
+      'TanStack Query',
+      'TanStack Router',
+      'React Hook Form',
+      'Vitest',
+      'Playwright',
+    ]) {
+      await expect(tech.getByText(name, { exact: true })).toBeVisible();
+    }
+
+    for (const [name, slug] of [
+      ['Next.js', 'nextdotjs'],
+      ['GitHub Actions', 'github'],
+    ]) {
+      const icon = tech.getByRole('listitem').filter({ hasText: name }).locator('span[aria-hidden=true]');
+      expect((await request.get(`/tech-icons/${slug}.svg`)).ok()).toBeTruthy();
+      await expect(icon).toHaveCSS('mask-image', new RegExp(`/tech-icons/${slug}.svg`));
+      await expect(icon).toHaveCSS('mask-size', 'contain');
+      const lightColor = await icon.evaluate((element) => getComputedStyle(element).backgroundColor);
+      await page.locator('html').evaluate((element) => element.setAttribute('data-theme', 'dark'));
+      await expect(icon).not.toHaveCSS('background-color', lightColor);
+      await page.locator('html').evaluate((element) => element.setAttribute('data-theme', 'light'));
+    }
   });
 
   test('shows profile image', async ({ page }) => {

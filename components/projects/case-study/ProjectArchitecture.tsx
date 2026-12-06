@@ -9,7 +9,7 @@ export const ProjectArchitecture = ({ caseStudy }: { caseStudy: ProjectCaseStudy
         <p className="text-[12px] font-bold tracking-[.14em] text-secondary uppercase">
           {PROJECT_DETAIL_CONTENT.architectureTitle}
         </p>
-        <h2 className="mt-3 text-[clamp(2.2rem,4vw,3.8rem)] leading-[1.03] font-semibold tracking-[-.05em] text-foreground">
+        <h2 className="mt-3 text-[clamp(1.75rem,3vw,2.625rem)] leading-[1.03] font-semibold tracking-[-.05em] text-foreground">
           {caseStudy.architectureTitle}
         </h2>
         <p className="mt-5 text-[15px] leading-[1.75] text-foreground-secondary">{caseStudy.architectureCopy}</p>

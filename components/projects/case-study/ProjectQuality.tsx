@@ -6,7 +6,7 @@ export const ProjectQuality = ({ items }: { items: readonly ProjectQualityItem[]
     <p className="text-[12px] font-bold tracking-[.14em] text-primary uppercase">
       {PROJECT_DETAIL_CONTENT.qualityTitle}
     </p>
-    <h2 className="mt-3 max-w-[760px] text-[clamp(2rem,3.5vw,3.3rem)] font-semibold tracking-[-.05em] text-foreground">
+    <h2 className="mt-3 max-w-[760px] text-[clamp(1.75rem,3vw,2.625rem)] font-semibold tracking-[-.05em] text-foreground">
       {PROJECT_DETAIL_CONTENT.qualityHeading}
     </h2>
     <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">

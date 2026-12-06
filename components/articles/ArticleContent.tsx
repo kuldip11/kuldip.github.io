@@ -58,7 +58,7 @@ export const ArticleContent = ({ article }: { article: ArticleDefinition }) => {
             <span aria-hidden="true">·</span>
             <span>{article.readingTime}</span>
           </div>
-          <h1 className="mt-6 text-[clamp(2.5rem,6.4vw,6.3rem)] leading-[.96] font-semibold tracking-[-.065em] text-foreground">
+          <h1 className="mt-6 text-[clamp(2.25rem,5.25vw,4rem)] leading-[1.04] font-semibold tracking-[-.05em] text-foreground">
             {article.title}
           </h1>
           <p className="mx-auto mt-7 max-w-[780px] text-[18px] leading-8 text-foreground-secondary sm:text-[20px]">
@@ -98,7 +98,7 @@ export const ArticleContent = ({ article }: { article: ArticleDefinition }) => {
             <section className="scroll-mt-28" id={section.id} key={section.id}>
               <div className="mx-auto max-w-[760px]">
                 <p className="text-[11px] font-bold tracking-[.15em] text-primary uppercase">{section.eyebrow}</p>
-                <h2 className="mt-4 text-[clamp(2.15rem,4.5vw,4rem)] leading-[1] font-semibold tracking-[-.055em] text-foreground">
+                <h2 className="mt-4 text-[clamp(1.625rem,2.65vw,2.25rem)] leading-tight font-semibold tracking-[-.055em] text-foreground">
                   {section.title}
                 </h2>
                 <div className="mt-7 space-y-6">

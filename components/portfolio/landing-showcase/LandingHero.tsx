@@ -5,10 +5,16 @@ import { ExpertiseIcon } from '@/components/portfolio/ExpertiseIcon';
 import { ActionLink, PageContainer, Section, TextLink } from '@/components/ui';
 import { HOME_EXPERTISE, HOME_PAGE_CONTENT } from '@/constants/pages/home.constants';
 
+import { LandingBackground } from './LandingBackground';
+
 const hero = HOME_PAGE_CONTENT.hero;
 
 export const LandingHero = () => (
-  <Section className="relative pt-12 pb-16 sm:pt-16 sm:pb-20 desktop:pt-20 desktop:pb-24" id="top">
+  <Section
+    className="relative isolate overflow-hidden bg-surface-muted pt-12 pb-16 sm:pt-16 sm:pb-20 desktop:pt-20 desktop:pb-24"
+    id="top"
+  >
+    <LandingBackground />
     <PageContainer>
       <div className="grid gap-10 wide:grid-cols-[minmax(0,1.08fr)_minmax(320px,.92fr)] wide:grid-rows-[auto_auto] wide:gap-x-10 wide:gap-y-8 desktop:grid-cols-[minmax(0,1.12fr)_minmax(420px,.88fr)] desktop:gap-x-16">
         <div className="relative z-10 max-w-[760px] wide:col-start-1 wide:row-start-1">
@@ -16,7 +22,7 @@ export const LandingHero = () => (
             <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
             {hero.eyebrow}
           </p>
-          <h1 className="max-w-[780px] text-[clamp(2.5rem,7vw,5.25rem)] leading-[.98] font-semibold tracking-[-.06em] text-foreground">
+          <h1 className="max-w-[780px] text-[clamp(2.25rem,5.25vw,4rem)] leading-[1.04] font-semibold tracking-[-.05em] text-foreground">
             {hero.title}
           </h1>
           <p className="mt-6 max-w-[680px] text-[16px] leading-[1.7] text-foreground-secondary sm:text-[18px]">

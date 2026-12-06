@@ -21,12 +21,13 @@ export const ResumePageContent = () => (
         <ResumeHighlights />
       </div>
 
-      <div className="grid min-w-0 gap-14 border-t border-border py-12 lg:grid-cols-[1.15fr_.85fr] lg:gap-16 lg:py-16">
+      <div className="border-t border-border py-12 lg:py-16">
         <ResumeExperience />
-        <div className="min-w-0 space-y-12">
-          <ResumeSkills />
-          <ResumeSidebar />
-        </div>
+      </div>
+
+      <ResumeSkills />
+      <div className="pb-12 lg:pb-16">
+        <ResumeSidebar />
       </div>
 
       <ResumeSelectedProject />

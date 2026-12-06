@@ -65,17 +65,34 @@ test.describe('SEO', () => {
     expect(content).toContain('Kuldip Kumar Sah');
   });
 
-  test('home page exposes relevant keyword metadata only on the landing page', async ({ page }) => {
-    await page.goto('/');
+  test('sitemap pages serve indexable content without client JavaScript', async ({ browser, request }) => {
+    const sitemap = await request.get('/sitemap.xml');
+    expect(sitemap.ok()).toBeTruthy();
+    const canonicalUrls = Array.from(
+      (await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g),
+      (match) => new URL(match[1]),
+    );
+    expect(canonicalUrls.length).toBeGreaterThan(4);
 
-    const keywords = page.locator('meta[name="keywords"]');
-    await expect(keywords).toHaveAttribute('content', /React/);
-    await expect(keywords).toHaveAttribute('content', /TypeScript/);
-    await expect(keywords).toHaveAttribute('content', /Senior Frontend Engineer/);
-
-    for (const path of ['/about', '/resume', '/projects', '/articles', '/projects/servora']) {
-      await page.goto(path);
-      await expect(page.locator('meta[name="keywords"]')).toHaveCount(0);
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    try {
+      const page = await context.newPage();
+      for (const canonical of canonicalUrls) {
+        const response = await page.goto(new URL(canonical.pathname, sitemap.url()).href);
+        expect(response?.status(), canonical.pathname).toBe(200);
+        expect(response?.headers()['x-robots-tag'] ?? '').not.toMatch(/noindex/i);
+        await expect(page.locator('meta[name="robots"]')).not.toHaveAttribute('content', /noindex/i);
+        const canonicalLink = page.locator('link[rel="canonical"]');
+        await expect(canonicalLink).toHaveCount(1);
+        expect(new URL((await canonicalLink.getAttribute('href')) ?? '').href).toBe(canonical.href);
+        await expect(page.locator('main h1')).toHaveCount(1);
+        await expect(page.locator('main h1')).toHaveText(/\S/);
+        await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /\S/);
+      }
+      await page.goto(new URL('/resume', sitemap.url()).href);
+      await expect(page.locator('#skills').getByText(/Vercel AI SDK/)).toBeVisible();
+    } finally {
+      await context.close();
     }
   });
 

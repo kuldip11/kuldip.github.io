@@ -33,7 +33,7 @@ export const AboutPageContent = () => (
             <p className="text-[12px] font-bold tracking-[.16em] text-primary uppercase">
               {ABOUT_PAGE_CONTENT.eyebrow}
             </p>
-            <h1 className="mt-5 max-w-[820px] text-[clamp(2.5rem,6.2vw,6.4rem)] leading-[.96] font-semibold tracking-[-.065em] text-foreground">
+            <h1 className="mt-5 max-w-[820px] text-[clamp(2.25rem,5.25vw,4rem)] leading-[1.04] font-semibold tracking-[-.05em] text-foreground">
               {ABOUT_PAGE_CONTENT.title}
             </h1>
             <p className="mt-8 max-w-[760px] text-[19px] leading-[1.7] text-foreground-secondary sm:text-[21px]">

@@ -4,7 +4,7 @@ This repository powers my personal portfolio: a place where I document the produ
 
 I’m **Kuldip Kumar Sah**, a Senior Frontend Engineer working primarily with **React, Next.js and TypeScript**. My focus is not only on building screens; I care about how frontend systems stay understandable as products grow—component boundaries, shared contracts, performance, accessibility, testing, security and the small product details that make software easier to use.
 
-I currently work at **Software Workshop**, where I work on enterprise product delivery and frontend architecture. Before that I built frontend products across restaurant operations and other workflow-heavy applications. My portfolio reflects that progression: from implementing product flows to thinking more deeply about system boundaries, reusable architecture and end-to-end product quality.
+I have 5+ years of frontend engineering experience. At **Software Workshop** (Aug 2022–Oct 2026), I worked on enterprise workflows, digital banking onboarding and proptech. Before that, I built restaurant POS workflows at **Eleva Infotech** (Jul 2021–Jul 2022). My portfolio reflects that progression: from implementing product flows to thinking more deeply about system boundaries, reusable architecture and end-to-end product quality.
 
 ## What you’ll find here
 
@@ -67,7 +67,7 @@ bun run dev
 
 The default `.env.example` keeps all public portfolio sections enabled.
 
-A production build requires the canonical deployment URL:
+Production builds use `https://kuldip-portfolio-alpha.vercel.app` as the canonical URL by default. If you deploy to a different public domain, set `NEXT_PUBLIC_SITE_URL` to that domain:
 
 ```bash
 NEXT_PUBLIC_SITE_URL=https://your-domain.example bun run build
@@ -212,7 +212,7 @@ bun run check:colors
 bun run check:content
 bun run test
 bun run test:coverage
-NEXT_PUBLIC_SITE_URL=https://your-domain.example bun run build
+bun run build
 bun run test:e2e
 bun run visual:qa
 ```
