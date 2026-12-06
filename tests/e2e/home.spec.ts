@@ -18,11 +18,11 @@ test.describe('Home page', () => {
   test('shows portfolio sections', async ({ page }) => {
     await page.goto('/');
 
-    await expect(page.locator('#work').getByText('Featured Projects', { exact: true })).toBeVisible();
-    await expect(page.locator('#experience').getByText('Experience', { exact: true })).toBeVisible();
+    await expect(page.locator('#work').getByText('Featured projects', { exact: true })).toBeVisible();
+    await expect(page.locator('#experience').getByText('Experience snapshot', { exact: true })).toBeVisible();
 
-    await expect(page.getByRole('heading', { name: 'Engineering products beyond the component layer.' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'A focused stack for modern product work.' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'What I do' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Notes from building these products' })).toBeVisible();
   });
 
   test('shows profile image', async ({ page }) => {

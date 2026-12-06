@@ -23,9 +23,9 @@ export const ABOUT_PAGE_CONTENT = {
   ],
   journey: [
     {
-      label: 'Today',
-      title: 'Senior Frontend Engineer',
-      copy: 'Leading frontend architecture, workflow delivery and performance work across complex product surfaces.',
+      label: 'Aug 2022 – Oct 2026',
+      title: 'Software Workshop (Remote)',
+      copy: 'Associate Frontend Developer, then Senior Frontend Engineer (Jun 2026). Led a frontend team of 3.',
     },
     {
       label: 'Built along the way',

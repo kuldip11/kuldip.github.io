@@ -1,81 +1,62 @@
 import Image from 'next/image';
 
-import { AppIcon } from '@/components/portfolio/AppIcon';
-import { ExpertiseIcon } from '@/components/portfolio/ExpertiseIcon';
 import { ActionLink, PageContainer, Section, TextLink } from '@/components/ui';
-import { HOME_EXPERTISE, HOME_PAGE_CONTENT } from '@/constants/pages/home.constants';
-
-const hero = HOME_PAGE_CONTENT.hero;
+import { HOME_HERO } from '@/constants/pages/home.constants';
+import { ROUTES } from '@/constants/routes';
+import { siteConfig } from '@/constants/site';
 
 export const LandingHero = () => (
-  <Section className="relative pt-12 pb-16 sm:pt-16 sm:pb-20 desktop:pt-20 desktop:pb-24" id="top">
-    <PageContainer>
-      <div className="grid gap-10 wide:grid-cols-[minmax(0,1.08fr)_minmax(320px,.92fr)] wide:grid-rows-[auto_auto] wide:gap-x-10 wide:gap-y-8 desktop:grid-cols-[minmax(0,1.12fr)_minmax(420px,.88fr)] desktop:gap-x-16">
-        <div className="relative z-10 max-w-[760px] wide:col-start-1 wide:row-start-1">
-          <p className="mb-5 inline-flex items-center gap-2 text-[12px] font-bold tracking-[.16em] text-primary uppercase">
-            <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
-            {hero.eyebrow}
-          </p>
-          <h1 className="max-w-[780px] text-[clamp(2.5rem,7vw,5.25rem)] leading-[.98] font-semibold tracking-[-.06em] text-foreground">
-            {hero.title}
-          </h1>
-          <p className="mt-6 max-w-[680px] text-[16px] leading-[1.7] text-foreground-secondary sm:text-[18px]">
-            {hero.description}
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <ActionLink className="min-h-12 px-5" href={hero.primaryAction.href}>
-              {hero.primaryAction.label}
-            </ActionLink>
-            <a
-              className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-border-strong bg-surface px-5 text-[14px] font-semibold text-foreground transition hover:border-primary-muted hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-              href={hero.secondaryAction.href}
-              download
-            >
-              {hero.secondaryAction.label}
-              <AppIcon name="arrow-down" className="size-4" />
-            </a>
-            <TextLink className="min-h-12 px-2" href={hero.tertiaryAction.href} external>
-              {hero.tertiaryAction.label}
-            </TextLink>
-          </div>
-        </div>
-
-        <div className="relative mx-auto w-full max-w-[520px] wide:col-start-2 wide:row-span-2 wide:row-start-1 wide:self-center">
-          <div className="absolute -inset-5 -z-10 rounded-[40px] bg-primary-soft/70" aria-hidden="true" />
-          <figure className="relative m-0 aspect-[4/4.7] overflow-hidden rounded-feature bg-surface-muted shadow-feature">
-            <Image
-              src="/kuldip-hero-composite-v4.png"
-              alt={hero.portraitAlt}
-              fill
-              priority
-              sizes="(max-width: 899px) 92vw, (max-width: 1099px) 40vw, 42vw"
-              className="object-cover object-[54%_top]"
-            />
-            <figcaption className="absolute right-5 bottom-5 rounded-xl border border-border bg-surface/90 px-4 py-3 text-[12px] font-semibold text-foreground shadow-card backdrop-blur-md">
-              <span className="mr-2 inline-block size-2 rounded-full bg-primary" aria-hidden="true" />
-              {hero.locationLabel}
-            </figcaption>
-          </figure>
-        </div>
-
-        <ul
-          className="grid max-w-[680px] list-none gap-5 border-t border-border pt-6 sm:grid-cols-3 wide:col-start-1 wide:row-start-2"
-          aria-label={HOME_PAGE_CONTENT.expertiseLabel}
+  <Section className="relative" id="top" aria-labelledby="home-heading">
+    <PageContainer className="grid items-center gap-10 lg:grid-cols-[1.15fr_.85fr] lg:gap-14">
+      <div>
+        <p className="text-xs font-bold tracking-[.16em] text-primary">{HOME_HERO.eyebrow}</p>
+        <h1
+          id="home-heading"
+          className="mt-5 text-[clamp(2.25rem,5.6vw,5rem)] leading-[1.02] font-semibold tracking-[-.06em]"
         >
-          {HOME_EXPERTISE.map(({ label, icon }) => (
-            <li className="flex items-center gap-3" key={label}>
-              <span
-                className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary"
-                aria-hidden="true"
-              >
-                <ExpertiseIcon icon={icon} />
-              </span>
-              <span className="text-[13px] leading-[1.35] font-semibold text-foreground-secondary">{label}</span>
-            </li>
-          ))}
-        </ul>
+          {HOME_HERO.title}
+        </h1>
+        <p className="mt-6 max-w-2xl text-base leading-7 text-foreground-secondary sm:text-lg">
+          {HOME_HERO.description}
+        </p>
+        <p className="mt-5 inline-flex max-w-full items-center gap-2 rounded-full bg-primary-soft px-3 py-2 text-xs font-semibold text-foreground">
+          <span className="size-2 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+          {HOME_HERO.status}
+        </p>
+        <div className="mt-7 flex flex-wrap items-center gap-3">
+          <ActionLink href={ROUTES.projects}>View projects</ActionLink>
+          <ActionLink href={ROUTES.resumeDownload} variant="secondary" download>
+            Download résumé
+          </ActionLink>
+          <TextLink href={siteConfig.contactHref}>Email me</TextLink>
+        </div>
       </div>
+      <figure className="relative m-0 mx-auto w-full max-w-[480px]">
+        <div className="relative aspect-[4/4.5] overflow-hidden rounded-feature bg-surface-muted shadow-feature">
+          <Image
+            src="/kuldip-hero-composite-v4.png"
+            alt={HOME_HERO.portraitAlt}
+            fill
+            sizes="(max-width: 520px) calc(100vw - 40px), (max-width: 1023px) 480px, (max-width: 1240px) 39vw, 480px"
+            priority
+            quality={85}
+            className="object-cover object-[54%_top]"
+          />
+        </div>
+        <figcaption
+          className="relative mx-2 -mt-6 flex flex-wrap justify-center gap-2 sm:mx-4"
+          data-testid="hero-chips"
+        >
+          {HOME_HERO.chips.map((chip) => (
+            <span
+              key={chip}
+              className="rounded-full border border-border bg-surface px-3 py-2 text-xs font-semibold whitespace-nowrap text-foreground shadow-card"
+            >
+              {chip}
+            </span>
+          ))}
+        </figcaption>
+      </figure>
     </PageContainer>
   </Section>
 );

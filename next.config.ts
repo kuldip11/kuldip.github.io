@@ -32,6 +32,7 @@ const nextConfig: NextConfig = {
   output: 'standalone',
   poweredByHeader: false,
   images: {
+    qualities: [75, 85],
     formats: ['image/webp'],
   },
   async redirects() {

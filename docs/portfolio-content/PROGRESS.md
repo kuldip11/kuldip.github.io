@@ -9,7 +9,8 @@
 
 - [x] Section 0 · Preflight and Servora asset import
 - [x] Section 1 · Shared navigation, footer, CTA and résumé redirect
-- [ ] Section 2 · Home
+- [x] Section 2 · Home
+  - Kotak 811 and Assivo cards link to `/projects` until the corresponding case studies exist. Servora links directly.
 - [ ] Section 3 · SEO, metadata and verification
 
 ## Run 2

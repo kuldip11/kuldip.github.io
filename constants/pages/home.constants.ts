@@ -1,128 +1,71 @@
-import { ROUTES } from '@/constants/routes';
-import { siteConfig } from '@/constants/site';
-
-export const HOME_PAGE_CONTENT = {
-  expertiseLabel: 'Core expertise',
-  hero: {
-    eyebrow: siteConfig.role,
-    title: 'Building frontend systems that scale with the product.',
-    description:
-      'I design and build scalable React and Next.js products, from frontend architecture and design systems to performance, testing and delivery.',
-    primaryAction: { label: 'View projects', href: ROUTES.projects },
-    secondaryAction: { label: 'Download résumé', href: ROUTES.resumeDownload },
-    tertiaryAction: { label: 'GitHub', href: siteConfig.github },
-    portraitAlt: `${siteConfig.name}, ${siteConfig.role}`,
-    locationLabel: `Based in ${siteConfig.location}`,
-  },
-  capabilities: {
-    sectionLabel: 'Capabilities and tech stack',
-    eyebrow: 'What I do',
-    title: 'Engineering products beyond the component layer.',
-    description:
-      'I work across architecture, product delivery and quality so interfaces stay maintainable as products grow.',
-  },
-  technology: {
-    eyebrow: 'Technology',
-    title: 'A focused stack for modern product work.',
-  },
-  featured: {
-    eyebrow: 'Featured Projects',
-    title: 'Products built with architecture in mind.',
-    viewAllLabel: 'View all projects',
-    projectActionLabel: 'View case study',
-    liveActionLabel: 'Open live product',
-  },
-  experience: {
-    eyebrow: 'Experience',
-    title: 'From shipping features to owning product architecture.',
-    description:
-      'My work has grown from frontend delivery into application architecture, product quality and end-to-end engineering ownership.',
-    actionLabel: 'View résumé',
-    actionHref: ROUTES.resumeDownload,
-  },
-  approach: {
-    eyebrow: 'How I work',
-    title: 'Build for change, not just for launch.',
-    description:
-      'I make ownership explicit, keep business rules out of presentation code, and treat accessibility, performance and testing as product work.',
-    actionLabel: 'More about my approach',
-    actionHref: ROUTES.about,
-  },
+export const HOME_HERO = {
+  eyebrow: 'SENIOR FRONTEND ENGINEER · PUNE, INDIA',
+  title: 'Senior Frontend Engineer building complex React and Next.js products.',
+  description:
+    'Banking onboarding, enterprise workflows and multi-tenant SaaS. 5+ years, a frontend team of three led, and a focus on architecture, performance and accessibility.',
+  status: 'Available immediately · Remote / Hybrid / On-site',
+  portraitAlt: 'Kuldip Kumar Sah, Senior Frontend Engineer based in Pune',
+  chips: ['Kotak 811', 'Led a team of 3', 'Lighthouse 90+'],
 } as const;
 
-export const HOME_EXPERTISE = [
-  { label: '5+ years experience', icon: 'experience' },
-  { label: 'React / Next.js', icon: 'react' },
-  { label: 'Product architecture', icon: 'architecture' },
+export const HOME_STATS = [
+  ['5+', 'Years building production frontends'],
+  ['40%', 'Fewer duplicate API calls, Assivo (TanStack Query layer)'],
+  ['90+', 'Lighthouse scores, Kotak 811 onboarding'],
+  ['50+', 'Reusable responsive components, digital-banking onboarding'],
 ] as const;
 
-export type ExpertiseIconName = (typeof HOME_EXPERTISE)[number]['icon'];
-
-export const HOME_CAPABILITIES = [
+export const HOME_SERVICES = [
   {
-    id: 'frontend-architecture',
-    icon: 'architecture',
-    title: 'Frontend architecture',
-    description: 'Scalable application structures, reusable component systems and maintainable boundaries.',
+    title: 'Frontend architecture for multi-module apps',
+    description:
+      'Monorepo structure, shared component libraries and written conventions that keep related products consistent as they grow.',
   },
   {
-    id: 'product-engineering',
-    icon: 'code',
-    title: 'Product engineering',
-    description: 'React, Next.js and TypeScript features taken from product requirement through production.',
+    title: 'Fast, predictable data layers',
+    description:
+      'Server-state design with caching, background refetch and optimistic updates, so screens stay responsive and APIs stay quiet.',
   },
   {
-    id: 'performance-quality',
-    icon: 'performance',
-    title: 'Performance & quality',
-    description: 'Accessibility, testing, performance and delivery discipline built into the product workflow.',
+    title: 'Role-based, validation-heavy interfaces',
+    description:
+      'RBAC-driven UIs, field-level validation and multi-step KYC flows shaped around what each user needs to do.',
   },
 ] as const;
 
-export const HOME_PRINCIPLES = [
+export const HOME_PROJECTS = [
   {
-    title: 'Make ownership explicit.',
-    description:
-      'Critical decisions should have one clear authority, whether that is pricing on the server, route data in a typed model, or presentation inside a focused component.',
+    slug: 'kotak-811',
+    title: 'Kotak 811 Digital Onboarding',
+    description: 'Modular Next.js onboarding journeys, from account opening to video KYC.',
+    role: 'Frontend lead',
+    outcome: 'Re-architected into modular App Router apps; 50+ reusable components; Lighthouse 90+',
+    stack: 'Next.js App Router · React · TypeScript · REST APIs · CMS',
+    link: 'Read the Kotak 811 case study',
+    diagram: ['ACQI · NTB · ETB · Standalone · KYC · VKYC', 'Shared components', 'REST APIs and CMS'],
   },
   {
-    title: 'Design for change.',
-    description:
-      'Good architecture should make the next product change easier instead of only making the current implementation look organized.',
+    slug: 'assivo',
+    title: 'Assivo',
+    description: 'An enterprise workflow platform with six business modules on one shared frontend.',
+    role: 'Frontend architecture owner',
+    outcome: 'TanStack Query layer cut duplicate API calls by 40%',
+    stack: 'React · TypeScript · Redux Toolkit · TanStack Router and Query · Tailwind · monorepo',
+    link: 'Read the Assivo case study',
+    diagram: ['Six modules', 'Shared component library', 'TanStack Query cache', 'REST API'],
   },
   {
-    title: 'Treat quality as product work.',
-    description:
-      'Accessibility, performance, testing and failure states belong in the product workflow rather than being deferred to a cleanup phase.',
+    slug: 'servora',
+    title: 'Servora',
+    description: 'A multi-app restaurant SaaS and POS, with an AI menu assistant.',
+    role: 'Solo developer: frontend, shared UI, product flows',
+    outcome: 'Six deployed apps, 12 workspaces, 9 system roles; Servora Concierge for diners',
+    stack: 'React · Next.js · TypeScript · Turborepo · Vercel AI SDK · Vitest · Playwright',
+    link: 'Read the Servora case study',
   },
 ] as const;
 
-export const HOME_TOOL_GROUPS = [
-  {
-    label: 'Frontend',
-    items: [
-      { name: 'React', slug: 'react' },
-      { name: 'Next.js', slug: 'nextdotjs' },
-      { name: 'TypeScript', slug: 'typescript' },
-      { name: 'JavaScript', slug: 'javascript' },
-      { name: 'Tailwind CSS', slug: 'tailwindcss' },
-    ],
-  },
-  {
-    label: 'Platform',
-    items: [
-      { name: 'Node.js', slug: 'nodedotjs' },
-      { name: 'PostgreSQL', slug: 'postgresql' },
-      { name: 'Docker', slug: 'docker' },
-    ],
-  },
-  {
-    label: 'Delivery & design',
-    items: [
-      { name: 'GitHub', slug: 'github' },
-      { name: 'Git', slug: 'git' },
-      { name: 'Vercel', slug: 'vercel' },
-      { name: 'Figma', slug: 'figma' },
-    ],
-  },
+export const HOME_EXPERIENCE = [
+  'Software Workshop (Remote) · Aug 2022 – Oct 2026 · Associate Frontend Developer, then Senior Frontend Engineer (Jun 2026). Led a frontend team of 3.',
+  'Eleva Infotech, Bangalore · Jul 2021 – Jul 2022 · Frontend Developer, Postik restaurant POS.',
 ] as const;
