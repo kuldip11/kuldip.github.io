@@ -12,12 +12,12 @@ const [servora, secondaryProject] = projects;
 const featured = HOME_PAGE_CONTENT.featured;
 
 export const FeaturedWork = () => (
-  <Section className="relative py-20 sm:py-24" id="work">
+  <Section className="relative bg-surface py-20 sm:py-24" id="work">
     <PageContainer>
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-[12px] font-bold tracking-[.16em] text-primary uppercase">{featured.eyebrow}</p>
-          <h2 className="mt-3 max-w-[760px] text-[clamp(2.25rem,4.6vw,4.2rem)] leading-[1.03] font-semibold tracking-[-.055em] text-foreground">
+          <h2 className="mt-3 max-w-[760px] text-[clamp(1.75rem,3vw,2.625rem)] leading-[1.03] font-semibold tracking-[-.055em] text-foreground">
             {featured.title}
           </h2>
         </div>
@@ -35,7 +35,7 @@ export const FeaturedWork = () => (
             <span className="w-max rounded-full bg-primary-soft px-3 py-1.5 text-[11px] font-bold tracking-[.08em] text-primary uppercase">
               {servora.category}
             </span>
-            <h3 className="mt-5 text-[clamp(2rem,4vw,3.5rem)] leading-none font-semibold tracking-[-.05em] text-foreground">
+            <h3 className="mt-5 text-[clamp(1.625rem,2.75vw,2.25rem)] leading-none font-semibold tracking-[-.05em] text-foreground">
               {servora.name}
             </h3>
             <p className="mt-5 text-[15px] leading-[1.7] text-foreground-secondary sm:text-[16px]">
@@ -78,7 +78,7 @@ export const FeaturedWork = () => (
         <div className="mt-6 grid gap-6 wide:grid-cols-[1.05fr_.95fr]">
           <Link
             href={ROUTES.project(secondaryProject.slug)}
-            className="group grid overflow-hidden rounded-[24px] border border-border bg-surface transition hover:-translate-y-0.5 hover:border-border-strong hover:shadow-card sm:grid-cols-[.9fr_1.1fr]"
+            className="group grid overflow-hidden rounded-[24px] border border-border bg-surface transition hover:border-border-strong hover:shadow-card motion-safe:hover:-translate-y-0.5 sm:grid-cols-[.9fr_1.1fr]"
           >
             <div className="min-h-[220px] bg-secondary-soft p-5">
               <div className="h-full min-h-[180px] overflow-hidden rounded-[16px] bg-foreground p-3">
@@ -102,42 +102,23 @@ export const FeaturedWork = () => (
             </div>
           </Link>
 
-          <div className="grid gap-6 sm:grid-cols-2 wide:grid-cols-1">
-            <article className="rounded-[24px] border border-border bg-surface p-6" id="experience">
-              <p className="text-[11px] font-bold tracking-[.12em] text-primary uppercase">
-                {HOME_PAGE_CONTENT.experience.eyebrow}
-              </p>
-              <h3 className="mt-3 text-[23px] leading-[1.12] font-semibold tracking-[-.04em] text-foreground">
-                {HOME_PAGE_CONTENT.experience.title}
-              </h3>
-              <p className="mt-4 text-[13px] leading-[1.65] text-foreground-secondary">
-                {HOME_PAGE_CONTENT.experience.description}
-              </p>
-              <Link
-                className="mt-5 inline-flex min-h-11 items-center gap-2 text-[13px] font-semibold text-primary"
-                href={HOME_PAGE_CONTENT.experience.actionHref}
-              >
-                {HOME_PAGE_CONTENT.experience.actionLabel} <AppIcon name="arrow-right" className="size-4" />
-              </Link>
-            </article>
-            <article className="rounded-[24px] border border-border bg-surface-muted p-6">
-              <p className="text-[11px] font-bold tracking-[.12em] text-secondary uppercase">
-                {HOME_PAGE_CONTENT.approach.eyebrow}
-              </p>
-              <h3 className="mt-3 text-[23px] leading-[1.12] font-semibold tracking-[-.04em] text-foreground">
-                {HOME_PAGE_CONTENT.approach.title}
-              </h3>
-              <p className="mt-4 text-[13px] leading-[1.65] text-foreground-secondary">
-                {HOME_PAGE_CONTENT.approach.description}
-              </p>
-              <Link
-                className="mt-5 inline-flex min-h-11 items-center gap-2 text-[13px] font-semibold text-primary"
-                href={HOME_PAGE_CONTENT.approach.actionHref}
-              >
-                {HOME_PAGE_CONTENT.approach.actionLabel} <AppIcon name="arrow-right" className="size-4" />
-              </Link>
-            </article>
-          </div>
+          <article className="rounded-[24px] border border-border bg-surface-muted p-6">
+            <p className="text-[11px] font-bold tracking-[.12em] text-secondary uppercase">
+              {HOME_PAGE_CONTENT.approach.eyebrow}
+            </p>
+            <h3 className="mt-3 text-[23px] leading-[1.12] font-semibold tracking-[-.04em] text-foreground">
+              {HOME_PAGE_CONTENT.approach.title}
+            </h3>
+            <p className="mt-4 text-[13px] leading-[1.65] text-foreground-secondary">
+              {HOME_PAGE_CONTENT.approach.description}
+            </p>
+            <Link
+              className="mt-5 inline-flex min-h-11 items-center gap-2 text-[13px] font-semibold text-primary"
+              href={HOME_PAGE_CONTENT.approach.actionHref}
+            >
+              {HOME_PAGE_CONTENT.approach.actionLabel} <AppIcon name="arrow-right" className="size-4" />
+            </Link>
+          </article>
         </div>
       ) : null}
     </PageContainer>

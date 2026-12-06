@@ -6,7 +6,7 @@ export const ProjectStack = ({ groups }: { groups: readonly ProjectStackGroup[] 
     <p className="text-[12px] font-bold tracking-[.14em] text-secondary uppercase">
       {PROJECT_DETAIL_CONTENT.stackTitle}
     </p>
-    <h2 className="mt-3 text-[clamp(2rem,3.5vw,3.3rem)] font-semibold tracking-[-.05em] text-foreground">
+    <h2 className="mt-3 text-[clamp(1.75rem,3vw,2.625rem)] font-semibold tracking-[-.05em] text-foreground">
       {PROJECT_DETAIL_CONTENT.stackHeading}
     </h2>
     <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">

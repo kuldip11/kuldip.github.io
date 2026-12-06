@@ -15,7 +15,7 @@ describe('Footer', () => {
     expect(screen.getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '/projects');
     expect(screen.getAllByRole('link', { name: 'Articles' })[0]).toHaveAttribute('href', '/articles');
     expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
-    expect(screen.getByRole('link', { name: 'Résumé' })).toHaveAttribute('href', '/resume');
+    expect(screen.getByRole('link', { name: 'Online résumé' })).toHaveAttribute('href', '/resume');
     expect(screen.getByRole('link', { name: 'Servora · Restaurant OS' })).toHaveAttribute('href', '/projects/servora');
     expect(screen.getByRole('link', { name: 'TallyLite · Business App' })).toHaveAttribute(
       'href',

@@ -17,7 +17,6 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.name, url: '/' }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
-  alternates: { canonical: '/' },
   icons: { icon: '/favicon.svg' },
   openGraph: {
     type: 'profile',

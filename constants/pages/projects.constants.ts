@@ -1,7 +1,7 @@
 export const PROJECTS_PAGE_CONTENT = {
   eyebrow: 'Selected work',
-  title: 'Products I’ve designed, built and evolved.',
-  subtitle: 'Case studies in frontend architecture and product engineering.',
+  title: 'Frontend Engineering Case Studies',
+  subtitle: 'Frontend architecture for restaurant operations and business management.',
   description:
     'Two projects that reflect how I like to work: understand the operating model, make ownership explicit, build the smallest useful boundaries, then test the seams where real products usually break.',
   featuredLabel: 'Featured case study',

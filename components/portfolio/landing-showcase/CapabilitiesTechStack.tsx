@@ -1,21 +1,23 @@
 import { GlyphIcon } from '@/components/portfolio/GlyphIcon';
+import { TechnologyGroups } from '@/components/portfolio/TechnologyGroups';
+import { PageContainer } from '@/components/ui';
 import { HOME_CAPABILITIES, HOME_PAGE_CONTENT, HOME_TOOL_GROUPS } from '@/constants/pages/home.constants';
 
-export const CapabilitiesTechStack = () => (
-  <section className="border-y border-border bg-surface" aria-label={HOME_PAGE_CONTENT.capabilities.sectionLabel}>
-    <div className="mx-auto grid w-full max-w-[1280px] gap-14 px-5 py-20 sm:px-8 sm:py-24 wide:grid-cols-[1.05fr_.95fr] wide:gap-16 desktop:px-10">
+export const LandingCapabilities = () => (
+  <section className="border-y border-border bg-surface-muted" aria-label={HOME_PAGE_CONTENT.capabilities.sectionLabel}>
+    <div className="mx-auto w-full max-w-[1280px] px-5 py-20 sm:px-8 sm:py-24 desktop:px-10">
       <div>
         <p className="text-[12px] font-bold tracking-[.16em] text-primary uppercase">
           {HOME_PAGE_CONTENT.capabilities.eyebrow}
         </p>
-        <h2 className="mt-3 max-w-[620px] text-[clamp(2rem,4vw,3.6rem)] leading-[1.05] font-semibold tracking-[-.05em] text-foreground">
+        <h2 className="mt-3 max-w-[620px] text-[clamp(1.75rem,3vw,2.625rem)] leading-[1.05] font-semibold tracking-[-.05em] text-foreground">
           {HOME_PAGE_CONTENT.capabilities.title}
         </h2>
         <p className="mt-5 max-w-[620px] text-[15px] leading-[1.7] text-foreground-secondary sm:text-[16px]">
           {HOME_PAGE_CONTENT.capabilities.description}
         </p>
 
-        <div className="mt-10 grid gap-7 sm:grid-cols-3 wide:grid-cols-1 desktop:grid-cols-3">
+        <div className="mt-10 grid gap-7 sm:grid-cols-3">
           {HOME_CAPABILITIES.map((capability, index) => (
             <article className="border-t border-border pt-5" key={capability.id}>
               <div className="flex items-center justify-between gap-4">
@@ -33,40 +35,24 @@ export const CapabilitiesTechStack = () => (
           ))}
         </div>
       </div>
-
-      <div className="rounded-[28px] border border-border bg-surface-muted p-6 sm:p-8">
-        <p className="text-[12px] font-bold tracking-[.16em] text-secondary uppercase">
-          {HOME_PAGE_CONTENT.technology.eyebrow}
-        </p>
-        <h2 className="mt-3 max-w-[480px] text-[28px] leading-[1.12] font-semibold tracking-[-.04em] text-foreground sm:text-[32px]">
-          {HOME_PAGE_CONTENT.technology.title}
-        </h2>
-        <div className="mt-8 space-y-7">
-          {HOME_TOOL_GROUPS.map((group) => (
-            <div key={group.label}>
-              <h3 className="text-[12px] font-bold tracking-[.12em] text-foreground-muted uppercase">{group.label}</h3>
-              <ul className="mt-3 flex list-none flex-wrap gap-2 p-0">
-                {group.items.map((tool) => (
-                  <li
-                    className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-border bg-surface px-3.5 text-[13px] font-semibold text-foreground-secondary"
-                    key={tool.name}
-                  >
-                    <img
-                      src={`/tech-icons/${tool.slug}.svg`}
-                      alt=""
-                      width="20"
-                      height="20"
-                      loading="lazy"
-                      className="size-5 object-contain"
-                    />
-                    {tool.name}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </div>
     </div>
+  </section>
+);
+
+export const LandingTechnology = () => (
+  <section aria-labelledby="technology-title" className="border-t border-border bg-surface py-16 sm:py-24">
+    <PageContainer>
+      <p className="flex items-center gap-3 text-xs font-bold tracking-[.12em] text-primary uppercase">
+        <span aria-hidden="true" className="h-px w-8 bg-primary" />
+        {HOME_PAGE_CONTENT.technology.eyebrow}
+      </p>
+      <h2
+        id="technology-title"
+        className="mt-5 text-[clamp(1.75rem,3vw,2.625rem)] leading-[1.08] font-semibold tracking-[-.05em] text-foreground"
+      >
+        {HOME_PAGE_CONTENT.technology.title}
+      </h2>
+      <TechnologyGroups groups={HOME_TOOL_GROUPS} />
+    </PageContainer>
   </section>
 );

@@ -9,10 +9,10 @@ export const ResumeHero = () => (
   <section className="grid min-w-0 gap-10 border-b border-border pb-12 lg:grid-cols-[1.2fr_.8fr] lg:items-end lg:pb-16">
     <div>
       <p className="text-[12px] font-bold tracking-[.16em] text-primary uppercase">{RESUME_PAGE_CONTENT.eyebrow}</p>
-      <h1 className="mt-4 text-[clamp(2.2rem,4vw,3.8rem)] leading-[1] font-semibold tracking-[-.055em] text-foreground">
+      <h1 className="mt-4 text-[clamp(2.25rem,5.25vw,4rem)] leading-[1.04] font-semibold tracking-[-.05em] text-foreground">
         {siteConfig.name}
       </h1>
-      <h2 className="mt-4 max-w-[850px] text-[clamp(2.6rem,5.8vw,5.7rem)] leading-[.98] font-semibold tracking-[-.06em] text-foreground">
+      <h2 className="mt-4 max-w-[850px] text-[clamp(1.5rem,3vw,2.25rem)] leading-tight font-semibold tracking-[-.035em] text-foreground">
         {RESUME_PAGE_CONTENT.title}
       </h2>
       <p className="mt-6 max-w-[760px] text-[17px] leading-8 text-foreground-secondary sm:text-[19px]">

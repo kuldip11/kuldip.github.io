@@ -11,7 +11,7 @@ export const EngineeringPrinciples = () => (
           <p className="text-[12px] font-bold tracking-[.16em] text-secondary uppercase">
             {HOME_PAGE_CONTENT.approach.eyebrow}
           </p>
-          <h2 className="mt-3 text-[clamp(2.2rem,4.5vw,4rem)] leading-[1.03] font-semibold tracking-[-.05em] text-foreground">
+          <h2 className="mt-3 text-[clamp(1.75rem,3vw,2.625rem)] leading-[1.03] font-semibold tracking-[-.05em] text-foreground">
             {HOME_PAGE_CONTENT.approach.title}
           </h2>
           <p className="mt-5 max-w-[540px] text-[15px] leading-[1.7] text-foreground-secondary sm:text-[16px]">

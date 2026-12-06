@@ -9,6 +9,8 @@ import type { Metadata } from 'next';
 
 type Params = Promise<{ slug: string }>;
 
+export const dynamicParams = false;
+
 export const generateStaticParams = () => getProjectStaticParams();
 
 export const generateMetadata = async ({ params }: { params: Params }): Promise<Metadata> => {

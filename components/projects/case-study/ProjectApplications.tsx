@@ -14,7 +14,7 @@ export const ProjectApplications = ({
       {PROJECT_DETAIL_CONTENT.applicationsTitle}
     </p>
     <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-      <h2 className="max-w-[760px] text-[clamp(2rem,3.5vw,3.3rem)] font-semibold tracking-[-.05em] text-foreground">
+      <h2 className="max-w-[760px] text-[clamp(1.75rem,3vw,2.625rem)] font-semibold tracking-[-.05em] text-foreground">
         {heading}
       </h2>
       <p className="max-w-[420px] text-[13px] leading-[1.65] text-foreground-muted">

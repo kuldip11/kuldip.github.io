@@ -4,7 +4,7 @@ import { footerNavigation, mainNavigation } from '@/constants/data/navigation.co
 
 describe('navigation constants', () => {
   it('uses primary routes in the global header and footer', () => {
-    expect(mainNavigation.map(({ href }) => href)).toEqual(['/', '/projects', '/articles', '/about', '/resume']);
+    expect(mainNavigation.map(({ href }) => href)).toEqual(['/', '/projects', '/articles', '/about']);
     expect(footerNavigation.map(({ href }) => href)).toEqual(['/projects', '/articles', '/about', '/resume']);
   });
 });

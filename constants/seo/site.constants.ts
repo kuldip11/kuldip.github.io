@@ -8,9 +8,10 @@ export const siteConfig = {
   name: 'Kuldip Kumar Sah',
   shortName: 'Kuldip Sah',
   role: 'Senior Frontend Engineer',
+  profileTitle: 'Kuldip Kumar Sah | Senior Frontend Engineer',
 
   description:
-    'Kuldip Kumar Sah is a Senior Frontend Engineer specializing in React, Next.js, TypeScript, frontend architecture and high-performance web applications.',
+    'Kuldip Kumar Sah is a Senior Frontend Engineer working with React, Next.js and TypeScript. Explore his work in frontend architecture, performance and testing.',
 
   socialDescription: 'Senior Frontend Engineer building frontend systems that stay fast as products get complex.',
 

@@ -20,7 +20,7 @@ export const Footer = () => (
           <p className="text-[12px] font-bold tracking-[.16em] text-primary uppercase">
             {FOOTER_CONTENT.contact.eyebrow}
           </p>
-          <h2 className="mt-3 max-w-[760px] text-[clamp(2.35rem,5vw,4.8rem)] leading-[1.02] font-semibold tracking-[-.055em] text-foreground">
+          <h2 className="mt-3 max-w-[760px] text-[clamp(1.75rem,3vw,2.625rem)] leading-[1.02] font-semibold tracking-[-.055em] text-foreground">
             {FOOTER_CONTENT.contact.title}
           </h2>
           <p className="mt-5 max-w-[660px] text-[15px] leading-[1.7] text-foreground-secondary sm:text-[16px]">

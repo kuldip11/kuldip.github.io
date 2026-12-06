@@ -133,7 +133,7 @@ export const articles = [
   },
   {
     slug: 'google-sheets-user-owned-database-architecture',
-    title: 'What Changes When the User Owns the Database',
+    title: 'Using Google Sheets as a User-Owned Database',
     description:
       'TallyLite stores business data in a Google Sheet selected by the user. That sounds simple until persistence becomes part of the product UX.',
     category: 'Product Architecture',
@@ -257,7 +257,7 @@ export const articles = [
   },
   {
     slug: 'testing-the-seams-complex-react-products',
-    title: 'The Bugs I Care About Usually Live Between Layers',
+    title: 'Testing the Boundaries of Complex React Apps',
     description:
       'Component tests are useful, but the failures that hurt most often happen where permissions, persistence, contracts and browser flows meet.',
     category: 'Testing',

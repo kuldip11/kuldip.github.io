@@ -1,4 +1,4 @@
-import { landingPageKeywords } from '@/constants/seo';
+import { HOME_TOOL_GROUPS } from '@/constants/pages/home.constants';
 import { siteConfig } from '@/constants/site';
 
 export const JsonLd = () => {
@@ -6,7 +6,7 @@ export const JsonLd = () => {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
     '@id': `${siteConfig.url}/#profile-page`,
-    url: siteConfig.url,
+    url: `${siteConfig.url}/`,
     name: `${siteConfig.name} — ${siteConfig.role}`,
     description: siteConfig.description,
     mainEntity: {
@@ -16,9 +16,9 @@ export const JsonLd = () => {
       jobTitle: siteConfig.role,
       url: siteConfig.url,
       image: `${siteConfig.url}/kuldip.png`,
-      email: `mailto:${siteConfig.email}`,
+      email: siteConfig.email,
       sameAs: [siteConfig.github, siteConfig.linkedin],
-      knowsAbout: [...landingPageKeywords],
+      knowsAbout: HOME_TOOL_GROUPS.flatMap(({ items }) => items),
     },
   };
 

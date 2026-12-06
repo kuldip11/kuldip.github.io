@@ -1,7 +1,7 @@
 import { siteConfig } from '@/constants/site';
 
 export const HEADER_CONTENT = {
-  contactLabel: "Let's connect",
+  resumeDownloadLabel: 'Download résumé',
   mobileEyebrow: 'Navigation',
   mobileIntro: 'Explore my work, writing and experience.',
   openMenuLabel: 'Open navigation menu',

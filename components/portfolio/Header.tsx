@@ -7,8 +7,11 @@ import { ThemeToggle } from '@/components/theme/ThemeToggle';
 import { ActionLink, PageContainer } from '@/components/ui';
 import { HEADER_CONTENT } from '@/constants/data/header.constants';
 import { mainNavigation } from '@/constants/data/navigation.constants';
+import { ROUTES } from '@/constants/routes';
 import { siteConfig } from '@/constants/site';
 import { THEME_COPY } from '@/constants/ui/theme.constants';
+
+import motion from './PortfolioMotion.module.css';
 
 export const Header = () => {
   const pathname = usePathname() ?? '/';
@@ -102,8 +105,8 @@ export const Header = () => {
             ))}
           </div>
           <ThemeToggle />
-          <ActionLink className="px-4 py-2 text-[13px]" href={siteConfig.contactHref}>
-            {HEADER_CONTENT.contactLabel}
+          <ActionLink className="px-4 py-2 text-[13px]" href={ROUTES.resumeDownload} download>
+            {HEADER_CONTENT.resumeDownloadLabel}
           </ActionLink>
         </div>
 
@@ -130,7 +133,7 @@ export const Header = () => {
         <div className="fixed inset-0 top-[72px] z-[70] hidden max-nav:block" data-testid="mobile-navigation-overlay">
           <button
             aria-label={HEADER_CONTENT.dismissMenuLabel}
-            className="absolute inset-0 bg-foreground/20 backdrop-blur-sm"
+            className={`absolute inset-0 bg-foreground/20 backdrop-blur-sm ${motion.drawerBackdrop}`}
             onClick={() => setMenuOpen(false)}
             type="button"
           />
@@ -138,7 +141,7 @@ export const Header = () => {
             ref={drawerRef}
             id="mobile-navigation-drawer"
             aria-label={HEADER_CONTENT.mobileNavigationLabel}
-            className="absolute top-0 right-0 flex h-[calc(100dvh-72px)] w-full max-w-[390px] flex-col border-l border-border bg-surface px-7 py-8 shadow-2xl"
+            className={`absolute top-0 right-0 flex h-[calc(100dvh-72px)] w-full max-w-[390px] flex-col border-l border-border bg-surface px-7 py-8 shadow-2xl ${motion.drawer}`}
           >
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -178,8 +181,8 @@ export const Header = () => {
                 <span className="text-[12px] font-semibold text-foreground-muted">{THEME_COPY.label}</span>
                 <ThemeToggle />
               </div>
-              <ActionLink className="min-h-12 w-full px-5 text-[15px]" href={siteConfig.contactHref}>
-                {HEADER_CONTENT.contactLabel}
+              <ActionLink className="min-h-12 w-full px-5 text-[15px]" href={ROUTES.resumeDownload} download>
+                {HEADER_CONTENT.resumeDownloadLabel}
               </ActionLink>
             </div>
           </aside>

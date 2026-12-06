@@ -8,7 +8,7 @@ export const ProjectContext = ({ context }: { context?: ProjectContextBlock }) =
       <div className="grid gap-9 lg:grid-cols-[.72fr_1.28fr] lg:gap-16">
         <div>
           <p className="text-[12px] font-bold tracking-[.14em] text-primary uppercase">{context.eyebrow}</p>
-          <h2 className="mt-3 text-[clamp(2.2rem,4vw,3.8rem)] leading-[1.03] font-semibold tracking-[-.05em] text-foreground">
+          <h2 className="mt-3 text-[clamp(1.75rem,3vw,2.625rem)] leading-[1.03] font-semibold tracking-[-.05em] text-foreground">
             {context.title}
           </h2>
         </div>

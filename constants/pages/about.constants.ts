@@ -1,8 +1,9 @@
+import { experience, yearsOfExperience } from '@/constants/data/experience.constants';
+
 export const ABOUT_PAGE_CONTENT = {
   eyebrow: 'About',
   title: 'I build products where design, engineering and architecture meet.',
-  intro:
-    'I’m Kuldip Kumar Sah, a Senior Frontend Engineer focused on React, TypeScript, frontend architecture and performance.',
+  intro: `I’m Kuldip Kumar Sah, a Senior Frontend Engineer with ${yearsOfExperience} years of experience in React, Next.js, TypeScript and frontend architecture.`,
   story: [
     'I work where product ambition meets technical complexity: changing requirements, dense data, role-based workflows and interfaces that need to remain understandable as the product grows.',
     'My experience spans fintech onboarding, proptech visualization, enterprise SaaS and restaurant operations. I collaborate closely with product, design and backend teams and enjoy both architecture work and detailed performance debugging.',
@@ -21,18 +22,13 @@ export const ABOUT_PAGE_CONTENT = {
       copy: 'Components should own behavior, domain layers should own business rules, and content should come from deliberate data sources rather than scattered JSX.',
     },
   ],
-  journey: [
-    {
-      label: 'Today',
-      title: 'Senior Frontend Engineer',
-      copy: 'Leading frontend architecture, workflow delivery and performance work across complex product surfaces.',
-    },
-    {
-      label: 'Built along the way',
-      title: 'Fintech, proptech, SaaS and restaurant operations',
-      copy: 'The common thread has been turning complicated workflows into interfaces that remain understandable, fast and maintainable.',
-    },
-  ],
+  journey: experience.flatMap(({ company, roles }) =>
+    roles.map(({ period, title, highlights }) => ({
+      label: period,
+      title: `${title} · ${company}`,
+      copy: highlights[0],
+    })),
+  ),
   focus: [
     'Scalable React and Next.js architecture',
     'Design systems and reusable component boundaries',

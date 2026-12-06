@@ -1,1 +1,1 @@
-export { landingPageKeywords, seoCopy } from './seo/seo.constants';
+export { seoCopy } from './seo/seo.constants';

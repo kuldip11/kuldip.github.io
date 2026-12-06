@@ -7,7 +7,7 @@ export const ProjectEngineering = ({ sections }: { sections: readonly ProjectSec
       {sections.map((section, index) => (
         <article key={section.id}>
           <p className="text-[11px] font-bold tracking-[.14em] text-primary uppercase">{section.eyebrow}</p>
-          <h2 className="mt-3 max-w-[600px] text-[clamp(1.8rem,3vw,3rem)] leading-[1.08] font-semibold tracking-[-.045em] text-foreground">
+          <h2 className="mt-3 max-w-[600px] text-[clamp(1.75rem,3vw,2.625rem)] leading-[1.08] font-semibold tracking-[-.045em] text-foreground">
             {section.title}
           </h2>
           <p className="mt-4 text-[14px] leading-[1.75] text-foreground-secondary">{section.copy}</p>

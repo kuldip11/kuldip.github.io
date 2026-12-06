@@ -9,6 +9,7 @@ type ActionLinkProps = {
   children: ReactNode;
   variant?: 'primary' | 'secondary' | 'text';
   external?: boolean;
+  download?: boolean;
   className?: string;
 };
 
@@ -24,16 +25,20 @@ export const ActionLink = ({
   children,
   variant = 'primary',
   external = false,
+  download = false,
   className = '',
 }: ActionLinkProps) => {
   const isHttpExternal = external || /^https?:\/\//.test(href);
-  const isNativeHref = isHttpExternal || href.startsWith('mailto:') || href.startsWith('tel:');
+  const isNativeHref = download || isHttpExternal || href.startsWith('mailto:') || href.startsWith('tel:');
   const classes =
     `inline-flex min-h-11 w-max items-center justify-center gap-2 text-[14px] font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${variantClasses[variant]} ${className}`.trim();
   const content = (
     <>
       {children}
-      <AppIcon name={isHttpExternal ? 'arrow-up-right' : 'arrow-right'} className="size-4 shrink-0" />
+      <AppIcon
+        name={download ? 'arrow-down' : isHttpExternal ? 'arrow-up-right' : 'arrow-right'}
+        className="size-4 shrink-0"
+      />
     </>
   );
 
@@ -42,6 +47,7 @@ export const ActionLink = ({
       <a
         className={classes}
         href={href}
+        download={download || undefined}
         rel={isHttpExternal ? 'noreferrer' : undefined}
         target={isHttpExternal ? '_blank' : undefined}
       >
