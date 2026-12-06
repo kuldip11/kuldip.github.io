@@ -8,17 +8,11 @@ export const ROUTES = {
   homeApproach: '/#approach',
   about: '/about',
   projects: '/projects',
-  project: (slug: string) => `/projects/${slug}`,
+  project: (slug: string) => `/work/${slug}`,
   articles: '/articles',
   article: (slug: string) => `/articles/${slug}`,
   resume: '/resume',
   resumeDownload: '/resume.pdf',
 } as const;
 
-export const staticSitemapRoutes = [
-  '',
-  ROUTES.about,
-  ROUTES.resume,
-  ROUTES.projects,
-  ...(FEATURE_FLAGS.articles ? [ROUTES.articles] : []),
-] as const;
+export const staticSitemapRoutes = ['', ...(FEATURE_FLAGS.articles ? [ROUTES.articles] : [])] as const;

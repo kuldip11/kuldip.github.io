@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 
 export type AppIconName =
+  | 'accessibility'
   | 'apps'
   | 'architecture'
   | 'arrow-down'
@@ -21,6 +22,7 @@ export type AppIconName =
   | 'performance'
   | 'plus'
   | 'refresh'
+  | 'shield'
   | 'summary'
   | 'sun'
   | 'testing'
@@ -42,6 +44,12 @@ const commonProps = {
 
 export const AppIcon = ({ name, className = 'size-4', strokeWidth = 1.8 }: AppIconProps) => {
   const paths = {
+    accessibility: (
+      <>
+        <circle cx="12" cy="4.5" r="1.5" />
+        <path d="m5 8 7 2 7-2m-7 2v4m0 0-4 6m4-6 4 6" />
+      </>
+    ),
     apps: (
       <>
         <rect x="4" y="4" width="6" height="6" rx="1.5" />
@@ -124,6 +132,7 @@ export const AppIcon = ({ name, className = 'size-4', strokeWidth = 1.8 }: AppIc
         <path d="M19 11a7 7 0 1 0 .2 3" />
       </>
     ),
+    shield: <path d="M12 3 5 6v5c0 4.4 2.8 7.7 7 10 4.2-2.3 7-5.6 7-10V6l-7-3Zm-3 9 2 2 4-4" />,
     sun: (
       <>
         <circle cx="12" cy="12" r="3.5" />

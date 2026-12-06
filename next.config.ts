@@ -30,9 +30,21 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  outputFileTracingIncludes: {
+    '/resume.pdf': ['./public/Kuldip_Kumar_Sah.pdf'],
+  },
   poweredByHeader: false,
   images: {
     formats: ['image/webp'],
+    qualities: [75, 85],
+  },
+  async redirects() {
+    return [
+      { source: '/about', destination: '/', permanent: true },
+      { source: '/resume', destination: '/resume.pdf', permanent: true },
+      { source: '/projects', destination: '/#work', permanent: true },
+      { source: '/projects/:slug', destination: '/work/:slug', permanent: true },
+    ];
   },
   async headers() {
     return [

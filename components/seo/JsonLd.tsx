@@ -1,5 +1,5 @@
-import { landingPageKeywords } from '@/constants/seo';
 import { siteConfig } from '@/constants/site';
+import { portfolio } from '@/content/site';
 
 export const JsonLd = () => {
   const data = {
@@ -9,19 +9,24 @@ export const JsonLd = () => {
     url: siteConfig.url,
     name: `${siteConfig.name} — ${siteConfig.role}`,
     description: siteConfig.description,
+    isPartOf: {
+      '@type': 'WebSite',
+      '@id': `${siteConfig.url}/#website`,
+      name: siteConfig.name,
+      url: siteConfig.url,
+    },
     mainEntity: {
       '@type': 'Person',
       '@id': `${siteConfig.url}/${siteConfig.personId}`,
       name: siteConfig.name,
       jobTitle: siteConfig.role,
       url: siteConfig.url,
-      image: `${siteConfig.url}/kuldip.png`,
       email: `mailto:${siteConfig.email}`,
+      address: { '@type': 'PostalAddress', addressLocality: 'Pune', addressCountry: 'IN' },
       sameAs: [siteConfig.github, siteConfig.linkedin],
-      knowsAbout: [...landingPageKeywords],
+      knowsAbout: portfolio.stack.groups[0].items,
     },
   };
-
   return (
     <script
       type="application/ld+json"

@@ -30,7 +30,7 @@ export default defineConfig({
   webServer: {
     command: process.env.PLAYWRIGHT_WEB_SERVER_COMMAND ?? 'bun run dev:e2e',
     url: baseURL,
-    reuseExistingServer: false,
+    reuseExistingServer: process.env.PLAYWRIGHT_REUSE_SERVER === 'true',
   },
 
   projects: [

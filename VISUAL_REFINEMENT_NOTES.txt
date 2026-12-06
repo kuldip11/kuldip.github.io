@@ -1,0 +1,61 @@
+Portfolio visual and motion refinement — local implementation
+
+Routes and homepage section order are preserved. No Git commands were used during implementation.
+
+FILE CHANGES
+app/layout.tsx — bundles Geist/Manrope through next/font/local and loads the visual stylesheet.
+app/(portfolio)/layout.tsx — provides LazyMotion/MotionConfig and short route entrances.
+app/portfolio-motion.css (new) — masked headline choreography, card previews, button fills, progressive scroll-linked career line, staggered stack/menu entries and static preference/print fallbacks.
+app/portfolio-visuals.css (new) — emerald 50–900 scale, functional contrast tokens, typography, portrait treatment, rhythm, cards, timeline, stack chips, browser frames, responsive rules, reduced motion and print.
+components/motion/PortfolioMotion.tsx (new) — eased server-visible reveals, word-mask headline with real spaces, count-ups, finite chip choreography and client-navigation transitions; initial document paint skips the route transition.
+components/motion/HeroVisual.tsx (new) — pointer-only spring depth, cached bounds and no React renders on pointer movement; the portrait remains static on first paint.
+components/portfolio/Header.tsx — scroll progress, compact-on-scroll treatment, animated active underline and mobile disclosure; retains keyboard behavior.
+components/portfolio/PortfolioHome.tsx — photo-led hero, proof chips, abstract client diagrams, screenshot-led Servora card, timeline and grouped chips; each project card has one link.
+components/portfolio/footer/Footer.tsx — centered contact with email as primary action.
+components/ui/SkipLink.tsx — focus-only offscreen treatment that stays keyboard reachable.
+components/work/CaseStudy.tsx — matching full diagrams and four Servora demo screenshots within the existing approach section.
+components/motion/motion-features.ts (new) — deferred domAnimation features.
+components/motion/count-animation.ts (new) — numeric animation engine loaded only when statistics enter view.
+components/motion/DiagramMotion.tsx (new) — one observer and useAnimateMini per server-rendered SVG; topology-ordered drawing, finite travelling signals and cleanup when reduced motion changes.
+components/visuals/ProjectDiagram.tsx (new) — theme-aware Kotak, Assivo, Servora and Concierge SVGs with coordinate-derived motion stages, plus abstract geospatial/business UI illustrations.
+components/visuals/ProductGallery.tsx (new) — stable, responsive next/image browser/device frames labeled Servora demo data.
+content/visuals.ts (new) — typed diagram and portrait labels using supplied facts only.
+content/screenshots.ts (new) — typed screenshot descriptions and dimensions; no credentials or QR/session tokens.
+content/site.ts — replaces the selected-work introduction with the supplied copy.
+content/projects.ts — uses the supplied Kotak frontend-lead role line.
+content/experience.ts — uses the four exact Software Workshop bullets supplied in the visual brief.
+package.json and bun.lock — motion is the only new direct dependency.
+tests/setup.tsx — deterministic browser API/font support for real Motion component tests.
+tests/e2e/responsive.spec.ts — both themes at 360, 375, 768, 1024 and 1440px.
+tests/e2e/motion-interactions.spec.ts (new) — pointer return-to-rest, once-only diagram signals, mid-sequence reduced-motion changes and finite hero movement.
+tests/e2e/visual-polish.spec.ts (new) — whitespace, one-link cards, keyboard skip/anchor clearance, reduced motion, print and browser error checks.
+README.md — documents the visual layer, local fonts, demo assets and validation.
+
+ASSETS ADDED
+public/fonts/geist-latin.woff2 — locally bundled Latin variable font.
+public/fonts/manrope-latin.woff2 — locally bundled Latin variable font.
+public/fonts/OFL.txt — copyright and SIL Open Font License notices.
+public/work/servora-admin.webp — real authorized POS orders workspace, demo data.
+public/work/servora-kitchen.webp — real authorized Kitchen Display, demo data.
+public/work/servora-waiter.webp — real authorized Waiter app, demo data.
+public/work/servora-customer.webp — real Customer QR Ordering menu reached from the existing table QR, demo data.
+The existing portrait asset is reused; next/image supplies responsive optimized formats and a blur placeholder.
+
+GUARDRAILS
+Client projects use abstract SVGs only: no confidential client screenshots, branding, URLs or internal details.
+All screenshot figures are explicitly labeled Servora demo data; those UI figures are not portfolio impact metrics.
+No orders, staff records or QR codes were changed. Authorized credentials and session state were kept out of the project; temporary authenticated browsers were closed after capture.
+The HomeSharp/TerraSharp 100,000+ data points / 15+ layers claim remains excluded because it was not confirmed.
+Existing unknown content fields remain hidden. No new factual metrics were invented.
+
+VALIDATION
+Build, lint and typecheck pass. Formatting, typed-content and semantic-color checks pass.
+67 unit/component tests pass.
+44 production Playwright checks pass, including responsive light/dark layouts, keyboard navigation, anchor offsets, heading spaces, reduced motion, print and no console/hydration errors.
+The requested before-and-after gallery was skipped at the user’s request. Final audit results are recorded below.
+
+LATEST LIGHTHOUSE MOBILE — LOCAL PRODUCTION PREVIEW
+Homepage: Performance 80, Accessibility 100, Best Practices 100, Seo 100. Largest Contentful Paint 3.3 s, Total Blocking Time 440 ms, Cumulative Layout Shift 0.
+Servora case study: Performance 96, Accessibility 100, Best Practices 100, Seo 100. Largest Contentful Paint 0.9 s, Total Blocking Time 230 ms, Cumulative Layout Shift 0.
+Homepage Performance 90+ remains a missed target. The final mobile trace shows React/Next.js hydration and initial image rendering remain significant startup costs; the portrait is the LCP element. The animation pass adds about 2.1KB of transferred JavaScript compared with the previous run, with no new dependency or asset. The previous homepage score was 81; the current run is 80. The Servora case study now scores 96, versus 93 previously. Scores are local simulated lab measurements and vary across runs; these are not field data.
+Full audit reports: /tmp/portfolio-after-review/lighthouse-home-motion.report.html and /tmp/portfolio-after-review/lighthouse-servora-motion.report.html.

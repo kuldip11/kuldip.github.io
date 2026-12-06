@@ -1,0 +1,143 @@
+Portfolio restructuring change inventory
+
+ADDED
+app/(portfolio)/work/[slug]/page.tsx
+components/portfolio/PortfolioHome.tsx
+components/work/CaseStudy.tsx
+content/experience.ts
+content/projects.ts
+content/site.ts
+content/visibility.ts
+scripts/check-placeholders.mjs
+scripts/prepare-public-resume.py
+tests/app/redirects.test.ts
+tests/app/work/case-study.test.tsx
+PORTFOLIO_CHANGES.txt
+
+REMOVED (obsolete page tests, replaced by redirect and case-study coverage)
+tests/app/about/page.test.tsx
+tests/app/projects/[slug]/page.test.tsx
+tests/app/projects/page.test.tsx
+tests/app/resume/page.test.tsx
+
+UPDATED
+.env.example
+README.md
+app/(portfolio)/about/page.tsx
+app/(portfolio)/page.tsx
+app/(portfolio)/projects/[slug]/page.tsx
+app/(portfolio)/projects/page.tsx
+app/(portfolio)/resume/page.tsx
+app/globals.css
+app/layout.tsx
+app/resume.pdf/route.ts
+app/sitemap.ts
+components/portfolio/Header.tsx
+components/portfolio/footer/Footer.tsx
+components/seo/JsonLd.tsx
+compose.yml
+constants/chatbot.ts
+constants/config/feature-flags.constants.ts
+constants/data/experience.constants.ts
+constants/data/navigation.constants.ts
+constants/data/projects/index.ts
+constants/routes/routes.constants.ts
+constants/seo/seo.constants.ts
+constants/seo/site.constants.ts
+next.config.ts
+package.json
+playwright.config.ts
+public/Kuldip_Kumar_Sah.pdf
+tests/app/layout.test.tsx
+tests/app/page.test.tsx
+tests/app/resume-pdf/route.test.ts
+tests/app/sitemap.test.ts
+tests/components/portfolio/Footer.test.tsx
+tests/components/portfolio/Header.test.tsx
+tests/constants/navigation.test.ts
+tests/constants/routes.test.ts
+tests/constants/seo.test.ts
+tests/constants/site.test.ts
+tests/e2e/accessibility.spec.ts
+tests/e2e/external-links.spec.ts
+tests/e2e/home.spec.ts
+tests/e2e/navigation.spec.ts
+tests/e2e/projects.spec.ts
+tests/e2e/responsive.spec.ts
+tests/e2e/resume.spec.ts
+tests/e2e/seo.spec.ts
+tests/e2e/servora.spec.ts
+tests/features/articles-feature-flag.test.ts
+tests/lib/projects/project-domain.test.ts
+tests/visual/visual-qa.spec.ts
+
+NEEDS YOUR INPUT — all fields are hidden in rendered pages
+
+[ ] Kotak 811: what were the Lighthouse scores before and after optimization?
+    [FILL: Kotak Lighthouse before → after]
+    content/projects.ts:41
+
+[ ] Kotak 811: what was the initial load time before and after, and how was it measured?
+    [FILL: Kotak initial load-time before and after, with measurement method]
+    content/projects.ts:60
+
+[ ] Kotak 811: can you share user counts or onboarding completion-rate impact?
+    [FILL: Kotak users or onboarding completion-rate impact, if shareable]
+    content/projects.ts:61
+
+[ ] Assivo: how many users used the platform, if shareable?
+    [FILL: Assivo user count, if shareable]
+    content/projects.ts:103
+
+[ ] Assivo: how large was the project team and what were your responsibilities within it?
+    [FILL: Assivo project team size and your responsibilities within it]
+    content/projects.ts:104
+
+[ ] Assivo: was release speed measured, and what were the before-and-after figures?
+    [FILL: Assivo release-speed improvement, with a baseline if measured]
+    content/projects.ts:105
+
+[ ] Servora: what development dates should be displayed?
+    [FILL: Servora development timeframe]
+    content/projects.ts:119
+
+[ ] Servora: what is the measured client bundle size, for which route and measurement method?
+    [FILL: Servora client bundle size, route and measurement method]
+    content/projects.ts:152
+
+[ ] Servora: how many unit and end-to-end tests currently pass?
+    [FILL: Servora current passing unit and end-to-end test counts]
+    content/projects.ts:153
+
+[ ] HomeSharp/TerraSharp: which frontend features did you personally build, and why?
+    [FILL: HomeSharp and TerraSharp specific frontend features you personally built and why]
+    content/projects.ts:183
+
+[ ] HomeSharp/TerraSharp: how did the frontend data and rendering flow work?
+    [FILL: HomeSharp and TerraSharp frontend data and rendering approach]
+    content/projects.ts:189
+
+[ ] HomeSharp/TerraSharp: which frontend integration details are safe to share publicly?
+    [FILL: Shareable frontend integration details]
+    content/projects.ts:190
+
+[ ] HomeSharp/TerraSharp: which performance improvements have before-and-after evidence?
+    [FILL: HomeSharp and TerraSharp performance wins with before-and-after evidence]
+    content/projects.ts:195
+
+[ ] HomeSharp/TerraSharp: what frontend tradeoff or lesson would you apply differently?
+    [FILL: HomeSharp and TerraSharp one frontend tradeoff or lesson you would apply differently]
+    content/projects.ts:197
+
+[ ] TallyLite: what development dates should be displayed?
+    [FILL: TallyLite development timeframe]
+    content/projects.ts:208
+
+VERIFICATION
+Production build, lint, typecheck, formatting, content and semantic-color checks passed.
+67 unit/component tests and 38 Playwright browser tests passed.
+Browser coverage includes 360px, 768px and 1280px, light/dark, all work pages, metadata, permanent redirects, unknown-route 404, keyboard navigation and PDF download.
+Phone-free PDF was checked by text extraction and visual review of both pages.
+Mobile homepage Lighthouse: Performance 95, Accessibility 100, Best Practices 100, SEO 100; LCP 1.1s, CLS 0.
+Audit used a local production standalone bundle with mobile simulated throttling. Deployment network/device results may differ.
+No deployment or commit was made.

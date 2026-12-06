@@ -2,10 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 const navigation = vi.hoisted(() => ({ pathname: '/' }));
-
-vi.mock('next/navigation', () => ({
-  usePathname: () => navigation.pathname,
-}));
+vi.mock('next/navigation', () => ({ usePathname: () => navigation.pathname }));
 
 import { Header } from '@/components/portfolio/Header';
 
@@ -13,61 +10,37 @@ afterEach(() => {
   navigation.pathname = '/';
 });
 
-describe('Header', () => {
-  it('provides navigation to the main landing sections', () => {
+describe('anchor navigation', () => {
+  it('links to the three pitch sections and the PDF download', () => {
     render(<Header />);
-    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
-    expect(screen.getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '/projects');
-    expect(screen.getByRole('link', { name: 'Articles' })).toHaveAttribute('href', '/articles');
-    expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
-    expect(screen.getByRole('link', { name: 'Résumé' })).toHaveAttribute('href', '/resume');
-    expect(screen.getByRole('link', { name: /Let's Connect/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Work' })).toHaveAttribute('href', '#work');
+    expect(screen.getByRole('link', { name: 'Experience' })).toHaveAttribute('href', '#experience');
+    expect(screen.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '#contact');
+    expect(screen.getByRole('link', { name: /Résumé/ })).toHaveAttribute('download');
+    expect(screen.queryByRole('link', { name: 'About' })).not.toBeInTheDocument();
   });
-
-  it('highlights the navigation item for the current route', () => {
-    navigation.pathname = '/projects/servora';
+  it('returns from a depth page to the homepage sections', () => {
+    navigation.pathname = '/work/servora';
     render(<Header />);
-
-    expect(screen.getByRole('link', { name: 'Projects' })).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByRole('link', { name: 'Home' })).not.toHaveAttribute('aria-current');
+    expect(screen.getByRole('link', { name: 'Work' })).toHaveAttribute('href', '/#work');
+    expect(screen.getByRole('link', { name: 'Work' })).toHaveAttribute('aria-current', 'location');
   });
-
-  it('opens and closes the mobile navigation drawer', () => {
+  it('opens the mobile links, focuses them and closes on Escape', () => {
     render(<Header />);
-    const menuButton = screen.getByRole('button', { name: 'Open navigation menu' });
-    fireEvent.click(menuButton);
-    expect(screen.getByRole('complementary', { name: 'Mobile navigation' })).toBeInTheDocument();
-    expect(document.body.style.overflow).toBe('hidden');
+    const button = screen.getByRole('button', { name: 'Open navigation menu' });
+    fireEvent.click(button);
+    const menu = screen.getByRole('navigation', { name: 'Mobile navigation' });
+    expect(within(menu).getByRole('link', { name: 'Work' })).toHaveFocus();
+    expect(button).toHaveAttribute('aria-expanded', 'true');
     fireEvent.keyDown(document, { key: 'Escape' });
-    expect(screen.queryByRole('complementary', { name: 'Mobile navigation' })).not.toBeInTheDocument();
-    expect(document.body.style.overflow).toBe('');
-    expect(menuButton).toHaveFocus();
+    expect(menu).not.toBeInTheDocument();
+    expect(button).toHaveFocus();
   });
-
-  it('closes the mobile drawer after navigation is selected', () => {
+  it('closes the menu after choosing a section', () => {
     render(<Header />);
     fireEvent.click(screen.getByRole('button', { name: 'Open navigation menu' }));
-    const mobileNavigation = screen.getByRole('navigation', { name: 'Mobile main navigation' });
-    fireEvent.click(within(mobileNavigation).getByRole('link', { name: /Home01/ }));
-    expect(mobileNavigation).not.toBeInTheDocument();
-  });
-
-  it('keeps keyboard focus inside the open mobile drawer', () => {
-    render(<Header />);
-    fireEvent.click(screen.getByRole('button', { name: 'Open navigation menu' }));
-
-    const drawer = screen.getByRole('complementary', { name: 'Mobile navigation' });
-    const closeButton = within(drawer).getByRole('button', { name: 'Close navigation menu' });
-    const links = within(drawer).getAllByRole('link');
-    const last = links[links.length - 1];
-
-    expect(closeButton).toHaveFocus();
-    last.focus();
-    fireEvent.keyDown(document, { key: 'Tab' });
-    expect(closeButton).toHaveFocus();
-
-    closeButton.focus();
-    fireEvent.keyDown(document, { key: 'Tab', shiftKey: true });
-    expect(last).toHaveFocus();
+    const menu = screen.getByRole('navigation', { name: 'Mobile navigation' });
+    fireEvent.click(within(menu).getByRole('link', { name: 'Contact' }));
+    expect(menu).not.toBeInTheDocument();
   });
 });

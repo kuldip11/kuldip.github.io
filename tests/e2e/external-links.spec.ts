@@ -6,7 +6,7 @@ test.describe('External profile links', () => {
 
     await expect(
       page.locator('footer').getByRole('link', {
-        name: 'GitHub',
+        name: /GitHub/,
         exact: true,
       }),
     ).toHaveAttribute('href', 'https://github.com/kuldip11');
@@ -17,7 +17,7 @@ test.describe('External profile links', () => {
 
     await expect(
       page.locator('footer').getByRole('link', {
-        name: 'LinkedIn',
+        name: /LinkedIn/,
         exact: true,
       }),
     ).toHaveAttribute('href', 'https://linkedin.com/in/kuldip-kumar-sah');

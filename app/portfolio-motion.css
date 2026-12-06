@@ -1,0 +1,315 @@
+/* Motion direction: a quick opening, then slower, spatial interactions.
+   All content stays readable without JavaScript; reduced motion is static. */
+:root {
+  --motion-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes eyebrow-arrive {
+  from {
+    opacity: 0.55;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.hero-copy > .pitch-eyebrow {
+  animation: eyebrow-arrive 0.5s var(--motion-out) both;
+}
+.hero-visual {
+  transform-style: preserve-3d;
+}
+.hero-photo-frame {
+  transform: translateZ(0);
+}
+.hero-proof-chip {
+  transform-style: preserve-3d;
+}
+.proof-chip-label {
+  display: block;
+}
+@keyframes portrait-orbit-arrive {
+  from {
+    opacity: 0;
+    transform: rotate(-16deg) scale(0.92);
+  }
+  to {
+    opacity: 0.28;
+    transform: rotate(-8deg) scale(1);
+  }
+}
+.hero-photo-accent::after {
+  content: '';
+  position: absolute;
+  inset: 8% 3%;
+  border: 1px solid var(--color-primary);
+  border-radius: 48% 52% 43% 57%;
+  opacity: 0.28;
+  transform: rotate(-8deg);
+  animation: portrait-orbit-arrive 0.9s var(--motion-out) 0.12s both;
+}
+
+.section-heading .pitch-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-heading .pitch-eyebrow::before {
+  content: '';
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left;
+}
+@keyframes section-rule-arrive {
+  from {
+    transform: scaleX(0.1);
+    opacity: 0.3;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+.section-heading[data-in-view='true'] .pitch-eyebrow::before {
+  animation: section-rule-arrive 0.6s var(--motion-out) both;
+}
+
+/* Keep the stretched link stationary and animate the preview and icons. */
+.pitch-work-card {
+  transition: border-color 0.25s var(--motion-out);
+}
+.project-card-visual > *,
+.servora-card-preview .product-frame,
+.work-card-indicator,
+.capability-icon,
+.pitch-text-link svg,
+.pitch-button svg,
+.pitch-contact-email svg {
+  transition: transform 0.45s var(--motion-out);
+}
+.pitch-work-card:focus-within {
+  border-color: var(--color-primary);
+}
+.pitch-work-card:focus-within .work-card-indicator {
+  transform: translate(2px, -2px) rotate(5deg);
+}
+.pitch-work-card:focus-within .pitch-case-link svg,
+.pitch-text-link:focus-visible svg {
+  transform: translateX(5px);
+}
+.pitch-button,
+.pitch-contact-email {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: transform 0.3s var(--motion-out);
+}
+.pitch-button::before,
+.pitch-contact-email::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--button-hover-fill, var(--color-primary-hover));
+  transform: translateY(102%);
+  transition: transform 0.4s var(--motion-out);
+}
+.pitch-button-secondary::before {
+  background: var(--color-primary-soft);
+}
+.pitch-button:hover,
+.pitch-actions .pitch-button:not(.pitch-button-secondary):hover,
+.pitch-contact-email:hover {
+  background: var(--button-hover-fill, var(--color-primary-hover));
+}
+.pitch-button-secondary:hover {
+  background: var(--color-primary-soft);
+}
+.pitch-button:focus-visible::before,
+.pitch-contact-email:focus-visible::before {
+  transform: translateY(0);
+}
+.pitch-button:active,
+.pitch-contact-email:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pitch-work-card:hover {
+    border-color: var(--color-primary);
+  }
+  .pitch-work-card:hover .project-card-visual > * {
+    transform: translateY(-3px) scale(1.018);
+  }
+  .pitch-work-card:hover .servora-card-preview .product-frame {
+    transform: rotate(-0.6deg);
+  }
+  .pitch-work-card:hover .work-card-indicator {
+    transform: translate(2px, -2px) rotate(5deg);
+  }
+  .pitch-deliver-card:hover .capability-icon {
+    transform: rotate(-8deg) scale(1.1);
+  }
+  .pitch-work-card:hover .pitch-case-link svg,
+  .pitch-text-link:hover svg {
+    transform: translateX(5px);
+  }
+  .pitch-button:hover::before,
+  .pitch-contact-email:hover::before {
+    transform: translateY(0);
+  }
+  .pitch-button:hover svg,
+  .pitch-contact-email:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* Topology-ordered diagram draw and a single pulse along each connection. */
+.diagram-node {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.diagram-signals path {
+  stroke: var(--color-primary);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pitch-timeline {
+  view-timeline: --career block;
+}
+.pitch-timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1px;
+  width: 2px;
+  background: var(--color-primary);
+  transform-origin: top;
+  pointer-events: none;
+}
+@keyframes career-trace {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@supports (animation-timeline: view()) {
+  .pitch-timeline::before {
+    animation: career-trace 1s linear both;
+    animation-timeline: --career;
+    animation-range: entry 20% exit 60%;
+  }
+}
+@keyframes timeline-arrive {
+  0% {
+    transform: scale(0.75);
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+.timeline-point::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 1px solid var(--color-primary);
+  border-radius: inherit;
+  opacity: 0;
+}
+.pitch-job[data-in-view='true'] .timeline-point::after {
+  animation: timeline-arrive 0.6s var(--motion-soft) 0.12s both;
+}
+@keyframes chip-arrive {
+  from {
+    opacity: 0.45;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+[data-in-view='true'] .stack-chips li {
+  animation: chip-arrive 0.4s var(--motion-out) both;
+  animation-delay: min(calc(var(--chip-index, 0) * 35ms), 210ms);
+}
+@keyframes menu-link-arrive {
+  from {
+    opacity: 0.3;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.pitch-mobile-nav {
+  transform-origin: top right;
+}
+.pitch-mobile-nav a {
+  animation: menu-link-arrive 0.3s var(--motion-out) both;
+}
+.pitch-mobile-nav a:nth-child(2) {
+  animation-delay: 0.04s;
+}
+.pitch-mobile-nav a:nth-child(3) {
+  animation-delay: 0.08s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual,
+  .hero-copy > .pitch-eyebrow,
+  .hero-photo-frame,
+  .hero-photo-accent::after,
+  .section-heading .pitch-eyebrow::before,
+  .project-card-visual > *,
+  .servora-card-preview .product-frame,
+  .work-card-indicator,
+  .capability-icon,
+  .pitch-text-link svg,
+  .pitch-button,
+  .pitch-button svg,
+  .pitch-contact-email,
+  .pitch-contact-email svg,
+  .diagram-node,
+  .pitch-timeline::before,
+  .stack-chips li,
+  .pitch-mobile-nav,
+  .pitch-mobile-nav a {
+    transform: none !important;
+  }
+  .diagram-node,
+  .diagram-annotations {
+    opacity: 1 !important;
+  }
+  .diagram-signals {
+    display: none;
+  }
+}
+@media print {
+  .pitch-timeline::before {
+    transform: none !important;
+  }
+  .hero-photo-accent::after,
+  .diagram-signals {
+    display: none;
+  }
+  .diagram-node {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

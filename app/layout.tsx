@@ -1,10 +1,30 @@
-import { PortfolioChat } from '@/components/chat/PortfolioChat';
+import localFont from 'next/font/local';
+
 import { ThemeScript } from '@/components/theme/ThemeScript';
-import { siteConfig } from '@/constants/site';
+import { siteConfig, socialImage } from '@/constants/site';
 
 import type { Metadata } from 'next';
 
 import './globals.css';
+import './portfolio-visuals.css';
+import './portfolio-motion.css';
+
+const geist = localFont({
+  src: '../public/fonts/geist-latin.woff2',
+  variable: '--font-geist',
+  display: 'swap',
+  weight: '100 900',
+  fallback: ['Arial'],
+  adjustFontFallback: 'Arial',
+});
+const manrope = localFont({
+  src: '../public/fonts/manrope-latin.woff2',
+  variable: '--font-manrope',
+  display: 'swap',
+  weight: '200 800',
+  fallback: ['Arial'],
+  adjustFontFallback: 'Arial',
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -25,11 +45,13 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: `${siteConfig.name} — ${siteConfig.role}`,
     description: siteConfig.socialDescription,
+    images: [socialImage],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${siteConfig.name} — ${siteConfig.role}`,
     description: siteConfig.socialDescription,
+    images: [socialImage],
   },
   robots: { index: true, follow: true },
   verification: {
@@ -44,10 +66,7 @@ const RootLayout = ({ children }: Readonly<{ children: React.ReactNode }>) => {
       <head>
         <ThemeScript />
       </head>
-      <body className="m-0 bg-page antialiased">
-        {children}
-        <PortfolioChat />
-      </body>
+      <body className={`${geist.variable} ${manrope.variable} m-0 bg-page antialiased`}>{children}</body>
     </html>
   );
 };

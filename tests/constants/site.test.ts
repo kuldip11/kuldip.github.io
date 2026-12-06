@@ -9,7 +9,7 @@ describe('siteConfig', () => {
     expect(siteConfig.email).toBe('kuldipkumarsah112@gmail.com');
     expect(siteConfig.name).toBe('Kuldip Kumar Sah');
     expect(siteConfig.role).toBe('Senior Frontend Engineer');
-    expect(siteConfig.location).toBe('India');
+    expect(siteConfig.location).toBe('Pune, India');
     expect(siteConfig.url).toBeDefined();
   });
 

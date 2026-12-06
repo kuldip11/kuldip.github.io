@@ -4,5 +4,6 @@ export const resolveBooleanFeatureFlag = (value: string | undefined, defaultValu
 };
 
 export const FEATURE_FLAGS = {
-  articles: resolveBooleanFeatureFlag(process.env.NEXT_PUBLIC_ARTICLES_ENABLED, true),
+  articles: articles.length >= 2 && resolveBooleanFeatureFlag(process.env.NEXT_PUBLIC_ARTICLES_ENABLED, true),
 } as const;
+import { articles } from '@/constants/data/articles.constants';

@@ -1,293 +1,81 @@
 # Kuldip Kumar Sah — Senior Frontend Engineer
 
-This repository powers my personal portfolio: a place where I document the products I build, the frontend decisions behind them, and the kind of engineering work I enjoy doing.
+Evidence-first portfolio for React, Next.js and TypeScript roles. The homepage is a complete pitch: positioning, measured results, selected work, experience, shipped tools, writing and contact.
 
-I’m **Kuldip Kumar Sah**, a Senior Frontend Engineer working primarily with **React, Next.js and TypeScript**. My focus is not only on building screens; I care about how frontend systems stay understandable as products grow—component boundaries, shared contracts, performance, accessibility, testing, security and the small product details that make software easier to use.
+## Routes and content
 
-I currently work at **Software Workshop**, where I work on enterprise product delivery and frontend architecture. Before that I built frontend products across restaurant operations and other workflow-heavy applications. My portfolio reflects that progression: from implementing product flows to thinking more deeply about system boundaries, reusable architecture and end-to-end product quality.
+- `/`: Work, Experience and Contact anchor navigation, plus résumé download.
+- `/work/[slug]`: five case studies rendered by `components/work/CaseStudy.tsx`.
+- `/articles` and `/articles/[slug]`: existing writing, available when there are at least two articles and `NEXT_PUBLIC_ARTICLES_ENABLED` is enabled.
+- `/resume.pdf`: the reviewed local, phone-free PDF served as an attachment.
+- `/about` → `/`, `/projects` → `/#work`, `/projects/[slug]` → `/work/[slug]`, `/resume` → `/resume.pdf` (permanent redirects).
 
-## What you’ll find here
+Edit `content/site.ts`, `content/experience.ts` and `content/projects.ts` for the portfolio. Article content remains in `constants/data/articles.constants.ts`. Legacy presentation components remain available for reuse; public pages use the new content and shared case-study template.
 
-The portfolio is intentionally more than a résumé page.
+Missing facts are explicit `[FILL: ...]` fields in source. `content/visibility.ts` hides these fields in rendered pages and strips them from assistant context. `bun run check:placeholders` lists them; the production build also runs this check. Keep unknown metrics hidden until verified. Client studies intentionally omit confidential screens, client URLs and internal implementation details.
 
-- **Servora** — my flagship restaurant operations platform spanning Admin/POS, Kitchen, Waiter, Customer and Website experiences around a server-authoritative API.
-- **TallyLite** — a business application that uses a user-owned Google Sheet as its datastore while keeping persistence concerns behind repository boundaries.
-- **Résumé and experience** — the work I’ve done, the responsibilities I’ve taken on and the technologies I use most.
-- **Engineering articles** — practical notes from building these products. This entire section is feature-flagged and can be disabled for a deployment without changing the code.
-- **Portfolio assistant** — a server-backed assistant that answers questions using portfolio data only.
+## Local development
 
-## The engineering approach behind the portfolio
-
-A few rules used in the projects also shape this repository:
-
-- Components render structure; portfolio copy and data live in typed constants/data files.
-- Raw presentation colors do not live inside components; semantic design tokens control the visual system.
-- Reusable abstractions are added when they represent a real shared concept, not simply because two class strings look alike.
-- Accessibility, responsive behavior and SEO are covered as product requirements rather than cleanup tasks.
-- Critical browser flows are protected with Playwright, while smaller behavior is kept in faster unit/component tests.
-
-The UI uses a restrained editorial design with professional light and dark themes. It is designed intentionally for desktop, tablet and mobile instead of treating mobile as a compressed desktop layout.
-
-## Main stack
-
-- Next.js 16
-- React 19
-- TypeScript 5
-- Tailwind CSS 4
-- Bun
-- Vitest
-- Playwright
-- Node.js
-
-## Project structure
-
-```text
-app/                 Next.js routes, metadata, sitemap and API entry points
-components/          Reusable UI and feature components
-constants/
-  config/            Feature flags and deploy-time configuration
-  data/              Projects, articles, experience, skills and profile data
-  pages/             Page-specific copy and presentation configuration
-  ui/                Theme, accessibility and system UI constants
-lib/                 Domain helpers, route helpers and SEO utilities
-server/              Portfolio-assistant server and security logic
-tests/               Unit/component tests, Playwright E2E and visual QA
-docs/                Architecture history and redesign documentation
-```
-
-## Run locally
-
-The repository is Bun-first.
+Use Node.js 24 LTS and Bun 1.3.14. The system Node.js 21 does not support the installed lint/test tooling.
 
 ```bash
-bun install
+bun install --frozen-lockfile
 cp .env.example .env.local
 bun run dev
 ```
 
-The default `.env.example` keeps all public portfolio sections enabled.
-
-A production build requires the canonical deployment URL:
+The canonical origin defaults to the portfolio URL in the supplied résumé, `https://kuldip-portfolio-alpha.vercel.app`. Set `NEXT_PUBLIC_SITE_URL` to override it for another deployment. Existing values in `.env` are also supported.
 
 ```bash
-NEXT_PUBLIC_SITE_URL=https://your-domain.example bun run build
-```
-
-Then run:
-
-```bash
+bun run typecheck
+bun run lint
+bun run test
+bun run build
 bun run start
 ```
 
-## Docker
+Production UI uses server components, system fonts, CSS theme variables and a small client header for navigation/theme behavior. There are no new runtime dependencies or tracking scripts. The optional assistant API is retained, with updated professional context; its launcher is not mounted in the portfolio layout.
 
-The portfolio includes a production multi-stage Docker build. Dependencies and the Next.js application are built with Bun, while the final container runs only the generated Next.js standalone server on Node.js as a non-root user.
+## Public résumé
 
-Build the image:
+`public/Kuldip_Kumar_Sah.pdf` is a sanitized copy of the supplied updated résumé. The original private PDF is never changed. `/resume.pdf` always serves this reviewed file; `RESUME_BLOB_URL` is intentionally unused so an unreviewed remote file cannot reintroduce a phone number.
 
-```bash
-docker build \
-  --build-arg NEXT_PUBLIC_SITE_URL=http://localhost:3000 \
-  --build-arg NEXT_PUBLIC_ARTICLES_ENABLED=true \
-  -t kuldip-portfolio .
-```
-
-Run it:
+To refresh from a new private source, install PyMuPDF in a temporary Python environment, then run:
 
 ```bash
-docker run --rm -p 3000:3000 kuldip-portfolio
+python scripts/prepare-public-resume.py /absolute/path/private-resume.pdf public/Kuldip_Kumar_Sah.pdf
 ```
 
-For server-side features, pass secrets only at runtime rather than baking them into the image:
+The helper redacts the original contact row, reconstructs public links, removes telephone links, rewrites the document and renders both pages to `/tmp` for inspection. Review those previews and extracted text before committing a replacement.
+
+## Browser checks
 
 ```bash
-docker run --rm -p 3000:3000 \
-  -e GEMINI_API_KEY \
-  -e CHAT_SESSION_SECRET \
-  -e RESUME_BLOB_URL \
-  -e UPSTASH_REDIS_REST_URL \
-  -e UPSTASH_REDIS_REST_TOKEN \
-  kuldip-portfolio
+bun run test:e2e
 ```
 
-You can also use Docker Compose. Copy `.env.example` to `.env`, configure the values you need, then run:
+Playwright covers all five studies, homepage positioning, placeholder privacy, permanent redirects, the PDF response, anchor navigation, keyboard access, light/dark themes, metadata, and horizontal overflow at 360px, 768px and 1280px. Test the production build with `PLAYWRIGHT_WEB_SERVER_COMMAND='bun run start'` when desired.
+
+Use `NEXT_PUBLIC_ARTICLES_ENABLED=false` and rebuild to omit writing links, related posts, article sitemap entries and article routes.
+
+## Deployment
+
+The existing Vercel / Next.js setup is retained. `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_ARTICLES_ENABLED` are build-time settings. The PDF is explicitly included in output tracing. The multi-stage Docker build copies public assets and runs the standalone Next.js server as a non-root user.
 
 ```bash
 docker compose up --build
 ```
 
-`NEXT_PUBLIC_*` values are build-time settings. Server-only credentials are injected into the running container and are excluded from the Docker build context by `.dockerignore`.
+No deployment is performed as part of local repository edits.
 
-## Article feature flag
+## Visual design and motion
 
-The Articles area is controlled by one public build-time flag:
+The existing routes and section order are retained. `app/portfolio-visuals.css` adds the refined emerald scale, portrait layout, diagram surfaces, larger type, timeline, chips, browser frames, responsive spacing and print rules. Local Latin variable fonts (Geist and Manrope) are bundled through `next/font/local`; their OFL notices are under `public/fonts/`.
 
-```env
-NEXT_PUBLIC_ARTICLES_ENABLED=true
-```
+Motion is the only added dependency. `components/motion/PortfolioMotion.tsx` uses `LazyMotion`, `domAnimation`, `m` and the user’s reduced-motion preference. Initial server content stays visible; headline words contain real spaces, statistics retain their full accessible values, and floating chips stop after a short sequence. Only transform/opacity are used for UI animation, with SVG path drawing for diagrams.
 
-To remove Articles from a deployment, change it to:
+`content/visuals.ts` drives the public abstract diagrams. Their SVG nodes render on the server, with one scoped Motion observer per diagram; animation features load in a separate chunk. The portrait stays static on first paint, and headline word spacing is preserved without a Motion component for every word. Client visuals contain no screenshots, client URLs, confidential details or invented Mapbox figures. `content/screenshots.ts` describes four WebP captures from the authorized Servora demo (POS orders, Kitchen, Waiter and Customer QR Ordering). Every published capture is labeled “Servora demo data”; no credentials, session state or table-QR tokens are stored in the application.
 
-```env
-NEXT_PUBLIC_ARTICLES_ENABLED=false
-```
+Playwright visual-polish checks cover heading spaces, one link per project card, focus-only skip navigation, anchor clearance, reduced motion, print rules and console/hydration errors. Responsive checks include 360px, 375px, 768px, 1024px and 1440px in both themes.
 
-and redeploy/rebuild the application.
-
-When disabled:
-
-- Articles disappears from the desktop and mobile navigation.
-- Article links are removed from the footer.
-- The Projects page no longer promotes Engineering Articles.
-- Article URLs are removed from the sitemap.
-- The portfolio assistant receives no article context and does not advertise article knowledge.
-- `/articles` returns 404.
-- `/articles/[slug]` returns 404.
-
-The flag is intentionally `NEXT_PUBLIC_*` because the same build-time value is needed by both server-rendered routes and client navigation. It contains no secret information.
-
-## Managed résumé with Vercel Blob
-
-The public résumé URL is intentionally stable:
-
-```text
-/resume.pdf
-```
-
-The UI never links directly to a Blob URL. `app/resume.pdf/route.ts` reads the current PDF from `RESUME_BLOB_URL` and streams it back as a download. If Blob is not configured or temporarily unavailable, the route falls back to the bundled `public/Kuldip_Kumar_Sah.pdf`.
-
-### One-time Vercel setup
-
-1. Create a **public Vercel Blob** store and connect it to this Vercel project.
-2. Upload the résumé using a stable pathname such as:
-
-   ```text
-   resume/Kuldip_Kumar_Sah.pdf
-   ```
-
-3. Do not add a random suffix to that pathname. Copy the resulting public Blob URL.
-4. Add that URL to the Vercel project environment:
-
-   ```env
-   RESUME_BLOB_URL=https://<store>.public.blob.vercel-storage.com/resume/Kuldip_Kumar_Sah.pdf
-   ```
-
-5. Redeploy once so the initial environment variable is available.
-
-### Updating the résumé later
-
-Overwrite the same Blob pathname (`resume/Kuldip_Kumar_Sah.pdf`) with the new PDF. Keep `allowOverwrite: true` when using the Blob SDK. Because the pathname and Blob URL stay the same, the portfolio continues serving `/resume.pdf` without a source-code change or redeploy.
-
-Vercel Blob/CDN caches can take roughly a minute to reflect an overwrite. The portfolio route itself uses `no-store`, but a recently overwritten public Blob can still take a short time to propagate at the Blob edge.
-
-`RESUME_BLOB_URL` is server-only and must **not** use the `NEXT_PUBLIC_` prefix.
-
-## Portfolio assistant environment
-
-The assistant is optional. The relevant environment variables are documented in `.env.example`.
-
-At minimum, provider-backed chat requires server-side credentials such as:
-
-```env
-GEMINI_API_KEY=
-CHAT_SESSION_SECRET=
-```
-
-Do not place secrets in `NEXT_PUBLIC_*` variables.
-
-Optional Redis settings support shared rate limiting across deployments:
-
-```env
-UPSTASH_REDIS_REST_URL=
-UPSTASH_REDIS_REST_TOKEN=
-```
-
-## Quality commands
-
-```bash
-bun run typecheck
-bun run lint
-bun run format:check
-bun run check:colors
-bun run check:content
-bun run test
-bun run test:coverage
-NEXT_PUBLIC_SITE_URL=https://your-domain.example bun run build
-bun run test:e2e
-bun run visual:qa
-```
-
-Run the main non-browser verification with:
-
-```bash
-bun run verify
-```
-
-Run the full release gate, including coverage and Playwright, with:
-
-```bash
-bun run verify:full
-```
-
-The browser suite uses a clean Next.js dev cache and serial Playwright execution so route compilation is deterministic under Next.js dev mode.
-
-## Visual QA
-
-```bash
-bun run visual:qa
-```
-
-This captures the main public routes at:
-
-- Mobile — `390 × 844`
-- Tablet — `820 × 1180`
-- Desktop — `1440 × 1000`
-
-for both light and dark themes. Screenshots are written to `visual-qa/` for manual review.
-
-## Design and content guards
-
-Two small repository checks protect the design architecture:
-
-```bash
-bun run check:colors
-bun run check:content
-```
-
-`check:colors` prevents raw presentation colors from drifting back into application components.
-
-`check:content` protects the data-driven architecture by catching portfolio copy and presentation labels that are hardcoded directly in TSX instead of being supplied from the typed content layer.
-
-## SEO and accessibility
-
-The portfolio includes:
-
-- route-specific metadata and canonical URLs
-- OpenGraph and Twitter metadata
-- JSON-LD structured data
-- sitemap and robots output
-- keyboard-accessible navigation
-- skip-link support
-- mobile focus trapping and focus restoration
-- reduced-motion support
-- responsive overflow regression checks
-
-## Documentation
-
-The UI redesign was planned and tracked in the repository rather than being implemented as an undocumented visual rewrite.
-
-- [`docs/PORTFOLIO_UI_REDESIGN_PLAN.md`](./docs/PORTFOLIO_UI_REDESIGN_PLAN.md)
-- [`docs/PORTFOLIO_UI_REDESIGN_STATUS.md`](./docs/PORTFOLIO_UI_REDESIGN_STATUS.md)
-- [`docs/PORTFOLIO_UI_REDESIGN_FINAL_HANDOFF.md`](./docs/PORTFOLIO_UI_REDESIGN_FINAL_HANDOFF.md)
-
-## Contact
-
-If you want to discuss a frontend role, product engineering work, or one of the projects in this portfolio:
-
-- **LinkedIn:** https://linkedin.com/in/kuldip-kumar-sah
-- **GitHub:** https://github.com/kuldip11
-- **Email:** kuldipkumarsah112@gmail.com
-
----
-
-Built with Next.js, React and TypeScript — and maintained with the same standards I expect from production frontend work.
+The motion pass is isolated in `app/portfolio-motion.css`: masked 290ms headline choreography, pointer-only spring depth, finite proof-chip float, preview zoom and button fill interactions, topology-ordered SVG signals, a progressive CSS scroll-linked career line, and staggered chips/menu links. `HeroVisual` updates Motion values directly without React renders on pointer movement. Decorative movement settles, diagrams run once, and switching reduced motion on during a sequence restores the static final state. The career line falls back to a static line without scroll-timeline support. No additional dependency is introduced.

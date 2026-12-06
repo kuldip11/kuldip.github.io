@@ -5,7 +5,7 @@ const publicRoutes = [
   '/projects',
   '/projects/servora',
   '/about',
-  '/resume',
+  '/work/assivo',
   '/articles',
   '/articles/react-monorepo-shared-contracts-not-shared-everything',
 ] as const;
@@ -67,7 +67,7 @@ test.describe('Accessibility basics', () => {
     }
   });
 
-  test('mobile navigation traps focus, closes with Escape and restores focus', async ({ page }) => {
+  test('mobile navigation supports keyboard selection and Escape', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
 
@@ -75,18 +75,10 @@ test.describe('Accessibility basics', () => {
     await trigger.focus();
     await trigger.press('Enter');
 
-    const drawer = page.getByRole('navigation', { name: 'Mobile main navigation' });
+    const drawer = page.getByRole('navigation', { name: 'Mobile navigation' });
     await expect(drawer).toBeVisible();
 
-    const closeButton = page.getByRole('button', { name: 'Close navigation menu' });
-    await expect(closeButton).toBeFocused();
-
-    await page.keyboard.press('Shift+Tab');
-    const activeElementWithinDrawer = await page.evaluate(() => {
-      const drawerElement = document.querySelector('#mobile-navigation-drawer');
-      return Boolean(drawerElement?.contains(document.activeElement));
-    });
-    expect(activeElementWithinDrawer).toBeTruthy();
+    await expect(drawer.getByRole('link', { name: 'Work' })).toBeFocused();
 
     await page.keyboard.press('Escape');
     await expect(drawer).toBeHidden();

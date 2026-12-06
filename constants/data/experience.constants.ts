@@ -9,19 +9,19 @@ export type ExperienceEntry = {
 
 export const experience = [
   {
-    period: '2026 — NOW',
+    period: 'Jun 2026 — Oct 2026',
     role: 'Senior Frontend Engineer',
     company: 'Software Workshop',
-    location: 'Mumbai',
+    location: 'Remote',
     summary:
       'Leading enterprise workflow delivery, frontend architecture and performance across SaaS, fintech and proptech products.',
-    current: true,
+    current: false,
   },
   {
     period: '2022 — 2026',
     role: 'Associate Frontend Developer',
     company: 'Software Workshop',
-    location: 'Mumbai',
+    location: 'Remote',
     summary:
       'Built modular onboarding journeys, high-density map experiences and more than fifty reusable interface components.',
     current: false,

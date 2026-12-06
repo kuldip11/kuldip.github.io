@@ -25,7 +25,7 @@ export const projects = [
     mockVariant: 'saas',
     title: 'Servora — a multi-app restaurant operating system.',
     description:
-      'A production-minded restaurant platform spanning administration, POS, kitchen, waiter, customer ordering, marketing and a shared backend in one typed monorepo.',
+      'A pre-launch, deployed restaurant platform spanning administration, POS, kitchen, waiter, customer ordering, marketing and a shared backend in one typed monorepo.',
     stats: ['12 workspaces', '9 system roles', '78 migrations'],
     tags: ['React 19', 'TypeScript', 'PostgreSQL', 'Realtime', 'Multi-tenant', 'Bun'],
     seoTitle: 'Servora — Multi-App Restaurant POS Architecture Case Study',

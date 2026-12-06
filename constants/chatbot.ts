@@ -1,8 +1,9 @@
 import { FEATURE_FLAGS } from '@/constants/config/feature-flags.constants';
 import { articles } from '@/constants/data/articles.constants';
-import { experience } from '@/constants/data/experience.constants';
-import { projects } from '@/constants/data/projects';
 import { stack } from '@/constants/data/skills.constants';
+import { experience } from '@/content/experience';
+import { workProjects } from '@/content/projects';
+import { withoutPlaceholders } from '@/content/visibility';
 
 import { servoraLinks, siteConfig } from './site';
 
@@ -35,7 +36,7 @@ export const chatbotKnowledge = JSON.stringify(
       linkedin: siteConfig.linkedin,
     },
     experience,
-    projects,
+    projects: withoutPlaceholders(workProjects),
     stack,
     articles: FEATURE_FLAGS.articles
       ? articles.map(({ slug, title, description }) => ({ slug, title, description }))

@@ -22,7 +22,7 @@ describe('project domain data', () => {
 
     for (const slug of slugs) {
       expect(slug).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
-      expect(ROUTES.project(slug)).toBe(`/projects/${slug}`);
+      expect(ROUTES.project(slug)).toBe(`/work/${slug}`);
     }
   });
 

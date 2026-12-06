@@ -5,18 +5,19 @@ import { test } from '@playwright/test';
 
 const routes = [
   { name: 'home', path: '/' },
-  { name: 'projects', path: '/projects' },
-  { name: 'servora', path: '/projects/servora' },
-  { name: 'about', path: '/about' },
-  { name: 'resume', path: '/resume' },
+  { name: 'kotak-811', path: '/work/kotak-811' },
+  { name: 'assivo', path: '/work/assivo' },
+  { name: 'servora', path: '/work/servora' },
+  { name: 'homesharp-terrasharp', path: '/work/homesharp-terrasharp' },
+  { name: 'tallylite', path: '/work/tallylite' },
   { name: 'articles', path: '/articles' },
   { name: 'article', path: '/articles/react-monorepo-shared-contracts-not-shared-everything' },
 ] as const;
 
 const viewports = [
-  { name: 'mobile', width: 390, height: 844 },
-  { name: 'tablet', width: 820, height: 1180 },
-  { name: 'desktop', width: 1440, height: 1000 },
+  { name: 'mobile', width: 360, height: 844 },
+  { name: 'tablet', width: 768, height: 1180 },
+  { name: 'desktop', width: 1280, height: 1000 },
 ] as const;
 
 const themes = ['light', 'dark'] as const;

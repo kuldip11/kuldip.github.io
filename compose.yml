@@ -8,11 +8,10 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3000
-      RESUME_BLOB_URL: ${RESUME_BLOB_URL:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       CHAT_SESSION_SECRET: ${CHAT_SESSION_SECRET:-}
       UPSTASH_REDIS_REST_URL: ${UPSTASH_REDIS_REST_URL:-}
       UPSTASH_REDIS_REST_TOKEN: ${UPSTASH_REDIS_REST_TOKEN:-}
     ports:
-      - "3000:3000"
+      - '3000:3000'
     restart: unless-stopped

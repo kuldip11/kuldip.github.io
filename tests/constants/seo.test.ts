@@ -12,7 +12,7 @@ describe('SEO constants', () => {
     expect(landingPageKeywords).toContain('React Developer');
     expect(landingPageKeywords).toContain('Senior React Developer');
     expect(landingPageKeywords).toContain('Senior Frontend Engineer');
-    expect(landingPageKeywords).toContain('Full Stack Developer');
+    expect(landingPageKeywords).not.toContain('Full Stack Developer');
     expect(landingPageKeywords).toContain('Performance Optimization');
   });
 

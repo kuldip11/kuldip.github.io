@@ -1,86 +1,16 @@
 import { expect, test } from '@playwright/test';
 
-test.describe('Resume page', () => {
-  test('renders resume content', async ({ page }) => {
-    await page.goto('/resume');
-
-    await expect(
-      page.getByRole('heading', {
-        level: 1,
-        name: 'Kuldip Kumar Sah',
-        exact: true,
-      }),
-    ).toBeVisible();
-  });
-
-  test('provides a PDF resume download', async ({ page }) => {
-    await page.goto('/resume');
-
-    const resumeLink = page.getByRole('link', {
-      name: 'Download PDF',
-      exact: true,
-    });
-
-    await expect(resumeLink).toBeVisible();
-
-    await expect(resumeLink).toHaveAttribute('href', '/resume.pdf');
-  });
-
-  test('includes Servora project and live applications', async ({ page }) => {
-    await page.goto('/resume');
-
-    await expect(
-      page.getByRole('heading', {
-        name: 'Servora · SaaS / Restaurant POS',
-        exact: true,
-      }),
-    ).toBeVisible();
-
-    await expect(
-      page.getByRole('link', {
-        name: /Website Marketing website/i,
-      }),
-    ).toBeVisible();
-
-    await expect(
-      page.getByRole('link', {
-        name: /Admin \/ POS Restaurant administration and POS/i,
-      }),
-    ).toBeVisible();
-
-    await expect(
-      page.getByRole('link', {
-        name: /Kitchen Kitchen display system/i,
-      }),
-    ).toBeVisible();
-
-    await expect(
-      page.getByRole('link', {
-        name: /Waiter Waiter ordering application/i,
-      }),
-    ).toBeVisible();
-
-    await expect(
-      page.getByRole('link', {
-        name: /Customer Customer QR ordering application/i,
-      }),
-    ).toBeVisible();
-
-    await expect(
-      page.getByRole('link', {
-        name: /GitHub Source repository/i,
-      }),
-    ).toBeVisible();
-  });
-
-  test('resume PDF link is correct', async ({ page }) => {
-    await page.goto('/resume');
-
-    await expect(
-      page.getByRole('link', {
-        name: 'Download PDF',
-        exact: true,
-      }),
-    ).toHaveAttribute('href', '/resume.pdf');
-  });
+test('resume download returns the reviewed PDF', async ({ request, page }) => {
+  const response = await request.get('/resume.pdf');
+  expect(response.ok()).toBeTruthy();
+  expect(response.headers()['content-type']).toBe('application/pdf');
+  expect(response.headers()['content-disposition']).toContain('attachment');
+  expect((await response.body()).subarray(0, 5).toString()).toBe('%PDF-');
+  await page.goto('/');
+  const download = page.waitForEvent('download');
+  await page
+    .locator('#top')
+    .getByRole('link', { name: /Download résumé/ })
+    .click();
+  expect((await download).suggestedFilename()).toBe('Kuldip_Kumar_Sah.pdf');
 });

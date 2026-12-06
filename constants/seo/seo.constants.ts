@@ -10,7 +10,6 @@ export const landingPageKeywords = [
   'Frontend Developer',
   'Frontend Engineer',
   'Senior Frontend Engineer',
-  'Full Stack Developer',
   'Frontend Architecture',
   'React Architecture',
   'Web Performance',

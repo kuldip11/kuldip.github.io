@@ -1,18 +1,15 @@
 const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '');
 
-if (process.env.NODE_ENV === 'production' && !configuredSiteUrl) {
-  throw new Error('NEXT_PUBLIC_SITE_URL must be set for production builds.');
-}
-
 export const siteConfig = {
   name: 'Kuldip Kumar Sah',
   shortName: 'Kuldip Sah',
   role: 'Senior Frontend Engineer',
 
   description:
-    'Kuldip Kumar Sah is a Senior Frontend Engineer specializing in React, Next.js, TypeScript, frontend architecture and high-performance web applications.',
+    'Kuldip Kumar Sah, Senior Frontend Engineer building React and Next.js products for banking onboarding, enterprise workflows and multi-tenant SaaS.',
 
-  socialDescription: 'Senior Frontend Engineer building frontend systems that stay fast as products get complex.',
+  socialDescription:
+    'Senior Frontend Engineer · React, Next.js, TypeScript · Banking onboarding, enterprise workflows and multi-tenant SaaS · Pune, India · Available immediately.',
 
   email: 'kuldipkumarsah112@gmail.com',
 
@@ -28,9 +25,10 @@ I came across your portfolio and wanted to get in touch.
 
   github: 'https://github.com/kuldip11',
   linkedin: 'https://linkedin.com/in/kuldip-kumar-sah',
-  location: 'India',
+  location: 'Pune, India',
 
-  url: configuredSiteUrl ?? 'http://localhost:3000',
+  // Current public origin from the updated résumé; deployment env can override it.
+  url: configuredSiteUrl || 'https://kuldip-portfolio-alpha.vercel.app',
 
   image: '/og.jpg',
   personId: '#person',

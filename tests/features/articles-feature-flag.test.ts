@@ -24,8 +24,8 @@ describe('articles feature flag', () => {
       import('@/app/sitemap'),
     ]);
 
-    expect(mainNavigation.some(({ href }) => href === '/articles')).toBe(false);
-    expect(footerNavigation.some(({ href }) => href === '/articles')).toBe(false);
+    expect(mainNavigation.some(({ href }) => String(href) === '/articles')).toBe(false);
+    expect(footerNavigation.some(({ href }) => String(href) === '/articles')).toBe(false);
     expect(getArticleStaticParams()).toEqual([]);
     expect(getArticleBySlug(articles[0].slug)).toBeUndefined();
     expect(sitemapModule.default().some(({ url }) => url.includes('/articles'))).toBe(false);
