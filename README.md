@@ -67,7 +67,7 @@ bun run dev
 
 The default `.env.example` keeps all public portfolio sections enabled.
 
-A production build requires the canonical deployment URL:
+Production builds use `https://kuldip-portfolio-alpha.vercel.app` as the canonical URL by default. If you deploy to a different public domain, set `NEXT_PUBLIC_SITE_URL` to that domain:
 
 ```bash
 NEXT_PUBLIC_SITE_URL=https://your-domain.example bun run build
@@ -212,7 +212,7 @@ bun run check:colors
 bun run check:content
 bun run test
 bun run test:coverage
-NEXT_PUBLIC_SITE_URL=https://your-domain.example bun run build
+bun run build
 bun run test:e2e
 bun run visual:qa
 ```

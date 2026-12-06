@@ -1,8 +1,6 @@
-const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '');
-
-if (process.env.NODE_ENV === 'production' && !configuredSiteUrl) {
-  throw new Error('NEXT_PUBLIC_SITE_URL must be set for production builds.');
-}
+const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, '');
+const defaultSiteUrl =
+  process.env.NODE_ENV === 'production' ? 'https://kuldip-portfolio-alpha.vercel.app' : 'http://localhost:3000';
 
 export const siteConfig = {
   name: 'Kuldip Kumar Sah',
@@ -31,7 +29,7 @@ I came across your portfolio and wanted to get in touch.
   linkedin: 'https://linkedin.com/in/kuldip-kumar-sah',
   location: 'India',
 
-  url: configuredSiteUrl ?? 'http://localhost:3000',
+  url: configuredSiteUrl || defaultSiteUrl,
 
   image: '/og.jpg',
   personId: '#person',
