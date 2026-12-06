@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { articles } from '@/constants/data/articles.constants';
 import { projects } from '@/constants/data/projects';
 import { ROUTES } from '@/constants/routes';
+import { seoCopy } from '@/constants/seo';
 import { createArticleMetadata } from '@/lib/seo/createArticleMetadata';
 import { createProjectMetadata } from '@/lib/seo/createProjectMetadata';
 
@@ -14,8 +15,8 @@ describe('data-driven metadata consistency', () => {
 
       expect(metadata.alternates).toEqual({ canonical: route });
       expect(metadata.openGraph?.url).toBe(route);
-      expect(metadata.title).toBe(project.seoTitle);
-      expect(metadata.description).toBe(project.summary);
+      expect(metadata.title).toBe(seoCopy[project.slug].title);
+      expect(metadata.description).toBe(seoCopy[project.slug].description);
     }
   });
 

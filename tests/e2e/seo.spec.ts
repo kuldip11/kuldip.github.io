@@ -3,9 +3,9 @@ import { expect, test } from '@playwright/test';
 const metadataRoutes = [
   '/',
   '/about',
-  '/resume',
   '/projects',
   '/projects/servora',
+  '/projects/tallylite',
   '/articles',
   '/articles/react-monorepo-shared-contracts-not-shared-everything',
 ] as const;
@@ -14,30 +14,41 @@ test.describe('SEO', () => {
   test('home page has a title and description', async ({ page }) => {
     await page.goto('/');
 
-    await expect(page).toHaveTitle(/Kuldip Kumar Sah/i);
+    await expect(page).toHaveTitle('Kuldip Kumar Sah | Senior Frontend Engineer, React & Next.js');
     await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /Senior Frontend Engineer/i);
   });
 
   for (const route of metadataRoutes) {
-    test(`${route} exposes canonical, OpenGraph and Twitter metadata`, async ({ page }) => {
+    test(`${route} exposes canonical, OpenGraph and Twitter metadata`, async ({ page, request }) => {
       await page.goto(route);
 
       await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
+      const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
+      expect(new URL(canonical!).pathname).toBe(route);
+      expect((await page.title()).match(/Kuldip Kumar Sah/g)).toHaveLength(1);
+      await expect(page.getByRole('heading', { name: 'Hiring a Senior Frontend Engineer?' })).toHaveCount(1);
       await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /.+/);
       await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', /.+/);
       await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
       await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', /.+/);
       await expect(page.locator('meta[name="twitter:description"]')).toHaveAttribute('content', /.+/);
+      await expect(page.locator('meta[name="keywords"]')).toHaveCount(0);
+      const image = await page.locator('meta[property="og:image"]').getAttribute('content');
+      const imagePath = `${route === '/' ? '' : route}/opengraph-image`;
+      expect(new URL(image!).pathname).toBe(imagePath);
+      const imageResponse = await request.get(imagePath);
+      expect(imageResponse.ok()).toBe(true);
+      expect(imageResponse.headers()['content-type']).toBe('image/png');
     });
   }
 
-  test('contains ProfilePage structured data only on the homepage', async ({ page }) => {
+  test('contains Person and WebSite structured data only on the homepage', async ({ page }) => {
     await page.goto('/');
 
     const homeJsonLd = page.locator('script[type="application/ld+json"]');
     await expect(homeJsonLd).toHaveCount(1);
     const homeContent = await homeJsonLd.first().textContent();
-    expect(homeContent).toContain('ProfilePage');
+    expect(homeContent).toContain('WebSite');
     expect(homeContent).toContain('Person');
     expect(homeContent).toContain('Kuldip Kumar Sah');
 
@@ -45,7 +56,7 @@ test.describe('SEO', () => {
     const scripts = page.locator('script[type="application/ld+json"]');
     const count = await scripts.count();
     for (let index = 0; index < count; index += 1) {
-      expect(await scripts.nth(index).textContent()).not.toContain('ProfilePage');
+      expect(await scripts.nth(index).textContent()).not.toContain('WebSite');
     }
   });
 
@@ -57,26 +68,21 @@ test.describe('SEO', () => {
     expect(content).toContain('Servora');
   });
 
-  test('article detail exposes BlogPosting structured data', async ({ page }) => {
+  test('article detail exposes Article structured data', async ({ page }) => {
     await page.goto('/articles/react-monorepo-shared-contracts-not-shared-everything');
 
     const content = await page.locator('script[type="application/ld+json"]').first().textContent();
-    expect(content).toContain('"@type":"BlogPosting"');
+    expect(content).toContain('"@type":"Article"');
     expect(content).toContain('Kuldip Kumar Sah');
   });
 
-  test('home page exposes relevant keyword metadata only on the landing page', async ({ page }) => {
-    await page.goto('/');
+  test('returns a 404 with links to Home and Projects for an unknown route', async ({ page }) => {
+    const response = await page.goto('/no-such-portfolio-page');
 
-    const keywords = page.locator('meta[name="keywords"]');
-    await expect(keywords).toHaveAttribute('content', /React/);
-    await expect(keywords).toHaveAttribute('content', /TypeScript/);
-    await expect(keywords).toHaveAttribute('content', /Senior Frontend Engineer/);
-
-    for (const path of ['/about', '/resume', '/projects', '/articles', '/projects/servora']) {
-      await page.goto(path);
-      await expect(page.locator('meta[name="keywords"]')).toHaveCount(0);
-    }
+    expect(response?.status()).toBe(404);
+    const main = page.getByRole('main');
+    await expect(main.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
+    await expect(main.getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '/projects');
   });
 
   test('robots.txt and sitemap.xml expose public routes', async ({ request }) => {
@@ -92,6 +98,6 @@ test.describe('SEO', () => {
     expect(sitemap).toContain('/projects/servora');
     expect(sitemap).toContain('/articles');
     expect(sitemap).toContain('/about');
-    expect(sitemap).toContain('/resume');
+    expect(sitemap).not.toContain('/resume');
   });
 });

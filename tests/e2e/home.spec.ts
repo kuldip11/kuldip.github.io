@@ -25,6 +25,31 @@ test.describe('Home page', () => {
     await expect(page.getByRole('heading', { name: 'Notes from building these products' })).toBeVisible();
   });
 
+  test('keeps hero chips visible and separate across responsive layouts', async ({ page }) => {
+    await page.goto('/');
+    const chips = page.getByTestId('hero-chips').locator('span');
+
+    for (const width of [320, 360, 390, 520, 640, 768, 979, 980, 1023, 1024, 1280, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      const bounds = await chips.evaluateAll((elements) =>
+        elements.map((element) => {
+          const { left, right, top, bottom } = element.getBoundingClientRect();
+          return { left, right, top, bottom };
+        }),
+      );
+      expect(bounds).toHaveLength(3);
+      for (const [index, box] of bounds.entries()) {
+        expect(box.left).toBeGreaterThanOrEqual(0);
+        expect(box.right).toBeLessThanOrEqual(width);
+        for (const other of bounds.slice(index + 1)) {
+          expect(
+            box.right <= other.left || other.right <= box.left || box.bottom <= other.top || other.bottom <= box.top,
+          ).toBe(true);
+        }
+      }
+    }
+  });
+
   test('shows profile image', async ({ page }) => {
     await page.goto('/');
 

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
 import { ActionLink, PageContainer } from '@/components/ui';
+import { CONTACT_CTA } from '@/constants/data/contact.constants';
 import { HEADER_CONTENT } from '@/constants/data/header.constants';
 import { mainNavigation } from '@/constants/data/navigation.constants';
 import { ROUTES } from '@/constants/routes';
@@ -90,7 +91,7 @@ export const Header = () => {
 
         <div className="flex items-center gap-3 justify-self-end max-nav:hidden">
           <ActionLink className="text-[13px]" href={ROUTES.resumeDownload} download>
-            {HEADER_CONTENT.resumeLabel}
+            {CONTACT_CTA.resumeLabel}
           </ActionLink>
           <ThemeToggle />
         </div>
@@ -162,7 +163,7 @@ export const Header = () => {
             </nav>
             <div className="mt-6 grid gap-4">
               <ActionLink className="min-h-12 w-full px-5 text-[15px]" href={ROUTES.resumeDownload} download>
-                {HEADER_CONTENT.resumeLabel}
+                {CONTACT_CTA.resumeLabel}
               </ActionLink>
               <div className="flex items-center justify-between">
                 <span className="text-[12px] font-semibold text-foreground-muted">{THEME_COPY.label}</span>

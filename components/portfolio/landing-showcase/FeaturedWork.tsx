@@ -1,7 +1,7 @@
 import Image from 'next/image';
 
 import { PageContainer, Section, SurfaceCard, TextLink } from '@/components/ui';
-import { HOME_PROJECTS } from '@/constants/pages/home.constants';
+import { HOME_LABELS, HOME_PROJECTS } from '@/constants/pages/home.constants';
 import { ROUTES } from '@/constants/routes';
 import { getProjectBySlug } from '@/lib/projects/getProjectBySlug';
 
@@ -31,7 +31,7 @@ export const FeaturedWork = () => (
   <Section id="work" className="border-y border-border bg-surface-muted" aria-labelledby="featured-heading">
     <PageContainer>
       <h2 id="featured-heading" className="text-3xl font-semibold tracking-tight sm:text-4xl">
-        Featured projects
+        {HOME_LABELS.projects}
       </h2>
       <div className="mt-7 grid gap-5 lg:grid-cols-3">
         {HOME_PROJECTS.map((project) => {
@@ -43,7 +43,7 @@ export const FeaturedWork = () => (
               ) : (
                 <Image
                   src="/images/projects/servora/01-servora-admin-tables-qr.png"
-                  alt="Servora Admin POS tables screen with a table-scoped customer QR code"
+                  alt={project.imageAlt}
                   width={1600}
                   height={830}
                   sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 64px), 390px"
@@ -69,7 +69,7 @@ export const FeaturedWork = () => (
                 </dl>
                 <div className="mt-auto pt-4">
                   <TextLink href={caseStudy ? ROUTES.project(project.slug) : ROUTES.projects}>
-                    {caseStudy ? project.link : 'See all projects'}
+                    {caseStudy ? project.link : HOME_LABELS.allProjects}
                   </TextLink>
                 </div>
               </div>
@@ -78,7 +78,7 @@ export const FeaturedWork = () => (
         })}
       </div>
       <TextLink className="mt-5" href={ROUTES.projects}>
-        See all projects
+        {HOME_LABELS.allProjects}
       </TextLink>
     </PageContainer>
   </Section>

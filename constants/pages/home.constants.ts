@@ -57,6 +57,7 @@ export const HOME_PROJECTS = [
   {
     slug: 'servora',
     title: 'Servora',
+    imageAlt: 'Servora Admin POS tables screen with a table-scoped customer QR code',
     description: 'A multi-app restaurant SaaS and POS, with an AI menu assistant.',
     role: 'Solo developer: frontend, shared UI, product flows',
     outcome: 'Six deployed apps, 12 workspaces, 9 system roles; Servora Concierge for diners',
@@ -69,3 +70,15 @@ export const HOME_EXPERIENCE = [
   'Software Workshop (Remote) · Aug 2022 – Oct 2026 · Associate Frontend Developer, then Senior Frontend Engineer (Jun 2026). Led a frontend team of 3.',
   'Eleva Infotech, Bangalore · Jul 2021 – Jul 2022 · Frontend Developer, Postik restaurant POS.',
 ] as const;
+
+export const HOME_LABELS = {
+  viewProjects: 'View projects',
+  stats: 'Stats',
+  services: 'What I do',
+  projects: 'Featured projects',
+  allProjects: 'See all projects',
+  writing: 'Notes from building these products',
+  allArticles: 'All articles',
+  experience: 'Experience snapshot',
+  about: 'More about me',
+} as const;

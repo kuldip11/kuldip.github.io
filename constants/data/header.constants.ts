@@ -1,5 +1,4 @@
 export const HEADER_CONTENT = {
-  resumeLabel: 'Download résumé',
   mobileEyebrow: 'Navigation',
   mobileIntro: 'Explore my work, writing and experience.',
   openMenuLabel: 'Open navigation menu',

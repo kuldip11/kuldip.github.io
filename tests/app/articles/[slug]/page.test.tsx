@@ -13,7 +13,7 @@ describe('Article page', () => {
     const article = articles[0];
     const { container } = render(await ArticlePage({ params: Promise.resolve({ slug: article.slug }) }));
     expect(screen.getByRole('heading', { level: 1, name: article.title })).toBeInTheDocument();
-    expect(container.querySelector('script[type="application/ld+json"]')?.textContent).toContain('BlogPosting');
+    expect(container.querySelector('script[type="application/ld+json"]')?.textContent).toContain('Article');
   });
 
   it('generates article metadata', async () => {

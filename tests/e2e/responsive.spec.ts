@@ -57,17 +57,17 @@ test.describe('responsive navigation states', () => {
 
     const heading = page.getByRole('heading', { level: 1 });
     const portrait = page.getByRole('img', { name: /Kuldip Kumar Sah/i });
-    const expertise = page.getByRole('list', { name: 'Core expertise' });
+    const stats = page.getByRole('region', { name: 'Stats' });
 
     const headingBox = await heading.boundingBox();
     const portraitBox = await portrait.boundingBox();
-    const expertiseBox = await expertise.boundingBox();
+    const statsBox = await stats.boundingBox();
 
     expect(headingBox).not.toBeNull();
     expect(portraitBox).not.toBeNull();
-    expect(expertiseBox).not.toBeNull();
+    expect(statsBox).not.toBeNull();
     expect(headingBox!.y).toBeLessThan(portraitBox!.y);
-    expect(portraitBox!.y).toBeLessThan(expertiseBox!.y);
+    expect(portraitBox!.y).toBeLessThan(statsBox!.y);
   });
 
   test('keeps a single canonical approach anchor on the homepage', async ({ page }) => {

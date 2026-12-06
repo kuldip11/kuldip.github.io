@@ -1,66 +1,31 @@
-export const landingPageKeywords = [
-  'React',
-  'React.js',
-  'React Developer',
-  'Senior React Developer',
-  'Next.js',
-  'Next.js Developer',
-  'TypeScript',
-  'JavaScript',
-  'Frontend Developer',
-  'Frontend Engineer',
-  'Senior Frontend Engineer',
-  'Full Stack Developer',
-  'Frontend Architecture',
-  'React Architecture',
-  'Web Performance',
-  'Performance Optimization',
-  'Core Web Vitals',
-  'Tailwind CSS',
-  'Node.js',
-  'Bun',
-  'PostgreSQL',
-  'Redis',
-  'Mapbox',
-  'Mapbox Performance',
-  'Monorepo',
-  'Turborepo',
-  'SaaS',
-  'Restaurant POS',
-  'Restaurant POS Architecture',
-  'Multi-Tenant SaaS',
-  'RBAC',
-  'REST API',
-  'Vitest',
-  'Playwright',
-  'Frontend Testing',
-  'Accessibility',
-  'Web Accessibility',
-  'CI/CD',
-  'Frontend Engineer India',
-  'React Developer India',
-  'Senior React Developer India',
-] as const;
-
 export const seoCopy = {
-  about: {
-    title: 'About — Senior Frontend Engineer',
+  home: {
+    title: 'Kuldip Kumar Sah | Senior Frontend Engineer, React & Next.js',
+    imageTitle: 'Senior Frontend Engineer, React & Next.js',
     description:
-      'About Kuldip Kumar Sah, a Senior Frontend Engineer working across React, TypeScript, frontend architecture, performance and complex product workflows.',
+      'Senior Frontend Engineer in Pune with 5+ years in React, Next.js and TypeScript. Banking onboarding, enterprise workflows, multi-tenant SaaS. Available immediately.',
   },
   projects: {
-    title: 'Frontend Engineering Case Studies',
+    title: 'Projects',
     description:
-      'Selected frontend engineering case studies covering multi-tenant product architecture, restaurant operations and production-focused frontend engineering.',
+      'Case studies from Kotak 811, Assivo, Servora and more: frontend architecture, performance and role-based interfaces in React and Next.js.',
   },
   articles: {
-    title: 'Frontend Engineering Articles',
-    description:
-      'Technical writing by Kuldip Kumar Sah on React architecture, frontend performance, testing and complex frontend systems.',
+    title: 'Articles',
+    description: 'Notes on React monorepos, server-authoritative rules, domain modeling and testing between layers.',
   },
-  resume: {
-    title: 'Résumé — Senior Frontend Engineer',
+  about: {
+    title: 'About',
+    description: "Senior Frontend Engineer in Pune: how I work, where I've worked and what I'm looking for.",
+  },
+  servora: {
+    title: 'Servora: Multi-App Restaurant POS Case Study',
     description:
-      'Résumé of Kuldip Kumar Sah, Senior Frontend Engineer specializing in React, TypeScript, frontend architecture and performance.',
+      'A multi-tenant restaurant SaaS with six apps, shared packages, 9 roles and an AI menu assistant, built solo.',
+  },
+  tallylite: {
+    title: 'TallyLite: Business App on a User-Owned Google Sheet',
+    description:
+      'GST invoicing, inventory and ledgers on top of a Google Sheet, with domain rules kept testable and separate from persistence.',
   },
 } as const;

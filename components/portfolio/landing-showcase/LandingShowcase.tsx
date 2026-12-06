@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { PageContainer, Section, SurfaceCard, TextLink } from '@/components/ui';
 import { FEATURE_FLAGS } from '@/constants/config/feature-flags.constants';
 import { articles } from '@/constants/data/articles.constants';
-import { HOME_EXPERIENCE, HOME_SERVICES, HOME_STATS } from '@/constants/pages/home.constants';
+import { HOME_EXPERIENCE, HOME_LABELS, HOME_SERVICES, HOME_STATS } from '@/constants/pages/home.constants';
 import { ROUTES } from '@/constants/routes';
 import type { ArticleDefinition } from '@/types/article.types';
 
@@ -46,7 +46,7 @@ export const LandingShowcase = () => (
     <Section id="approach" aria-labelledby="services-heading">
       <PageContainer>
         <h2 id="services-heading" className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          What I do
+          {HOME_LABELS.services}
         </h2>
         <div className="mt-7 grid gap-5 md:grid-cols-3">
           {HOME_SERVICES.map(({ title, description }) => (
@@ -63,7 +63,7 @@ export const LandingShowcase = () => (
       <Section aria-labelledby="writing-heading">
         <PageContainer>
           <h2 id="writing-heading" className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            Notes from building these products
+            {HOME_LABELS.writing}
           </h2>
           <div className="mt-7 grid gap-5 md:grid-cols-3">
             {featuredArticles.map((article) => (
@@ -81,7 +81,7 @@ export const LandingShowcase = () => (
             ))}
           </div>
           <TextLink className="mt-5" href={ROUTES.articles}>
-            All articles
+            {HOME_LABELS.allArticles}
           </TextLink>
         </PageContainer>
       </Section>
@@ -89,7 +89,7 @@ export const LandingShowcase = () => (
     <Section id="experience" className="border-t border-border" aria-labelledby="experience-heading">
       <PageContainer>
         <h2 id="experience-heading" className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          Experience snapshot
+          {HOME_LABELS.experience}
         </h2>
         <ul className="mt-5 max-w-3xl list-none divide-y divide-border border-y border-border p-0">
           {HOME_EXPERIENCE.map((entry) => (
@@ -99,7 +99,7 @@ export const LandingShowcase = () => (
           ))}
         </ul>
         <TextLink className="mt-5" href={ROUTES.about}>
-          More about me
+          {HOME_LABELS.about}
         </TextLink>
       </PageContainer>
     </Section>

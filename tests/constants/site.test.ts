@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { servoraLinks, siteConfig, socialImage } from '@/constants/site';
+import { servoraLinks, siteConfig } from '@/constants/site';
+import { pageImageMetadata } from '@/lib/seo/pageImage';
 
 describe('siteConfig', () => {
   it('contains the correct personal links and profile information', () => {
@@ -9,13 +10,14 @@ describe('siteConfig', () => {
     expect(siteConfig.email).toBe('kuldipkumarsah112@gmail.com');
     expect(siteConfig.name).toBe('Kuldip Kumar Sah');
     expect(siteConfig.role).toBe('Senior Frontend Engineer');
-    expect(siteConfig.location).toBe('India');
+    expect(siteConfig.location).toBe('Pune, India');
     expect(siteConfig.url).toBeDefined();
   });
 
   it('exposes a metadataBase-relative social preview image', () => {
-    expect(socialImage.url).toBe('/og.jpg');
-    // expect(socialImage.type).toBe('image/jpeg');
+    const socialImage = pageImageMetadata('/about', 'About');
+    expect(socialImage.url).toBe('/about/opengraph-image');
+    expect(socialImage.type).toBe('image/png');
     expect(socialImage.width).toBe(1200);
     expect(socialImage.height).toBe(630);
     expect(socialImage.alt).toContain(siteConfig.name);

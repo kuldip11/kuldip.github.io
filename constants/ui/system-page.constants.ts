@@ -3,7 +3,8 @@ export const SYSTEM_PAGE_CONTENT = {
     code: '404',
     title: 'This page doesn’t exist.',
     description: 'The route may have moved, or the page may no longer be part of this portfolio.',
-    actionLabel: 'Back to portfolio',
+    homeLabel: 'Home',
+    projectsLabel: 'Projects',
   },
   error: {
     symbol: '!',

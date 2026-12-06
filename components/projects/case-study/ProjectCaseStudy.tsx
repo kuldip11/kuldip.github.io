@@ -4,6 +4,8 @@ import { AppIcon } from '@/components/portfolio/AppIcon';
 import { PROJECT_DETAIL_CONTENT } from '@/constants/pages/project-details.constants';
 import { ROUTES } from '@/constants/routes';
 import { siteConfig } from '@/constants/site';
+import { projectSeo } from '@/lib/seo/createProjectMetadata';
+import { pageImagePath } from '@/lib/seo/pageImage';
 import type { ProjectDefinition } from '@/types/project.types';
 
 import { ProjectApplications } from './ProjectApplications';
@@ -21,14 +23,15 @@ import { ProjectQuality } from './ProjectQuality';
 import { ProjectStack } from './ProjectStack';
 
 export const ProjectCaseStudy = ({ project }: { project: ProjectDefinition }) => {
+  const { title, description } = projectSeo(project);
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: project.seoTitle,
-    description: project.summary,
+    headline: title,
+    description,
     datePublished: project.publishedAt,
     dateModified: project.updatedAt,
-    image: `${siteConfig.url}${siteConfig.image}`,
+    image: `${siteConfig.url}${pageImagePath(ROUTES.project(project.slug))}`,
     author: { '@type': 'Person', name: siteConfig.name, url: siteConfig.url },
   };
 

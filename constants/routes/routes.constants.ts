@@ -15,7 +15,7 @@ export const ROUTES = {
 } as const;
 
 export const staticSitemapRoutes = [
-  '',
+  ROUTES.home,
   ROUTES.about,
   ROUTES.projects,
   ...(FEATURE_FLAGS.articles ? [ROUTES.articles] : []),

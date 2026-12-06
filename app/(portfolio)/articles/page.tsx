@@ -8,8 +8,7 @@ import { createStaticPageMetadata } from '@/lib/seo/createStaticPageMetadata';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = createStaticPageMetadata({
-  title: seoCopy.articles.title,
-  description: seoCopy.articles.description,
+  ...seoCopy.articles,
   path: '/articles',
   type: 'website',
 });

@@ -1,1 +1,1 @@
-export { servoraLinks, siteConfig, socialImage } from './seo/site.constants';
+export { servoraLinks, siteConfig } from './seo/site.constants';

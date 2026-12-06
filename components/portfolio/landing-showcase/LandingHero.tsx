@@ -1,7 +1,8 @@
 import Image from 'next/image';
 
 import { ActionLink, PageContainer, Section, TextLink } from '@/components/ui';
-import { HOME_HERO } from '@/constants/pages/home.constants';
+import { CONTACT_CTA } from '@/constants/data/contact.constants';
+import { HOME_HERO, HOME_LABELS } from '@/constants/pages/home.constants';
 import { ROUTES } from '@/constants/routes';
 import { siteConfig } from '@/constants/site';
 
@@ -24,11 +25,11 @@ export const LandingHero = () => (
           {HOME_HERO.status}
         </p>
         <div className="mt-7 flex flex-wrap items-center gap-3">
-          <ActionLink href={ROUTES.projects}>View projects</ActionLink>
+          <ActionLink href={ROUTES.projects}>{HOME_LABELS.viewProjects}</ActionLink>
           <ActionLink href={ROUTES.resumeDownload} variant="secondary" download>
-            Download résumé
+            {CONTACT_CTA.resumeLabel}
           </ActionLink>
-          <TextLink href={siteConfig.contactHref}>Email me</TextLink>
+          <TextLink href={siteConfig.contactHref}>{CONTACT_CTA.emailLabel}</TextLink>
         </div>
       </div>
       <figure className="relative m-0 mx-auto w-full max-w-[480px]">

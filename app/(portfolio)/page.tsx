@@ -1,20 +1,15 @@
 import { LandingShowcase } from '@/components/portfolio/LandingShowcase';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { landingPageKeywords } from '@/constants/seo';
-import { siteConfig } from '@/constants/site';
+import { seoCopy } from '@/constants/seo';
 import { createStaticPageMetadata } from '@/lib/seo/createStaticPageMetadata';
 
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = {
-  ...createStaticPageMetadata({
-    title: `${siteConfig.name} — ${siteConfig.role}`,
-    description: siteConfig.socialDescription,
-    path: '/',
-    type: 'profile',
-  }),
-  keywords: [...landingPageKeywords],
-};
+export const metadata: Metadata = createStaticPageMetadata({
+  ...seoCopy.home,
+  path: '/',
+  type: 'profile',
+});
 
 const Home = () => {
   return (

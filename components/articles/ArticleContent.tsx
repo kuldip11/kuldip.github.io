@@ -4,6 +4,7 @@ import { AppIcon } from '@/components/portfolio/AppIcon';
 import { ARTICLE_DETAIL_CONTENT } from '@/constants/pages/article-details.constants';
 import { ROUTES } from '@/constants/routes';
 import { siteConfig } from '@/constants/site';
+import { pageImagePath } from '@/lib/seo/pageImage';
 import type { ArticleDefinition } from '@/types/article.types';
 
 import { ArticleSectionVisual } from './ArticleSectionVisual';
@@ -11,12 +12,11 @@ import { ArticleSectionVisual } from './ArticleSectionVisual';
 export const ArticleContent = ({ article }: { article: ArticleDefinition }) => {
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
+    '@type': 'Article',
     headline: article.title,
     description: article.description,
     datePublished: article.publishedAt,
     dateModified: article.updatedAt,
-    keywords: article.tags.join(', '),
     author: {
       '@type': 'Person',
       '@id': `${siteConfig.url}/${siteConfig.personId}`,
@@ -31,7 +31,7 @@ export const ArticleContent = ({ article }: { article: ArticleDefinition }) => {
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${siteConfig.url}${ROUTES.article(article.slug)}` },
     url: `${siteConfig.url}${ROUTES.article(article.slug)}`,
-    image: `${siteConfig.url}${siteConfig.image}`,
+    image: `${siteConfig.url}${pageImagePath(ROUTES.article(article.slug))}`,
   };
 
   return (

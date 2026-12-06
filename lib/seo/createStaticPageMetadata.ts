@@ -1,4 +1,6 @@
-import { siteConfig, socialImage } from '@/constants/site';
+import { siteConfig } from '@/constants/site';
+
+import { pageImageMetadata } from './pageImage';
 
 import type { Metadata } from 'next';
 
@@ -7,6 +9,7 @@ type StaticPageMetadataOptions = Readonly<{
   description: string;
   path: string;
   type?: 'website' | 'profile';
+  imageTitle?: string;
 }>;
 
 export const createStaticPageMetadata = ({
@@ -14,22 +17,27 @@ export const createStaticPageMetadata = ({
   description,
   path,
   type = 'website',
-}: StaticPageMetadataOptions): Metadata => ({
-  title,
-  description,
-  alternates: { canonical: path },
-  openGraph: {
-    type,
-    url: path,
-    siteName: siteConfig.name,
-    title,
+  imageTitle,
+}: StaticPageMetadataOptions): Metadata => {
+  const image = pageImageMetadata(path, imageTitle ?? title);
+
+  return {
+    title: imageTitle ? { absolute: title } : title,
     description,
-    images: [socialImage],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title,
-    description,
-    images: [socialImage],
-  },
-});
+    alternates: { canonical: path },
+    openGraph: {
+      type,
+      url: path,
+      siteName: siteConfig.name,
+      title,
+      description,
+      images: [image],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [image],
+    },
+  };
+};
