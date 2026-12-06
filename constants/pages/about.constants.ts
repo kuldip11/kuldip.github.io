@@ -40,7 +40,7 @@ export const ABOUT_PAGE_CONTENT = {
     'Cross-functional product engineering',
   ],
   locationPrefix: 'Based in',
-  resumeLabel: 'View résumé',
+  resumeLabel: 'Download résumé',
   sections: {
     principlesEyebrow: 'How I work',
     principlesTitle: 'Engineering choices should make the product easier to evolve.',

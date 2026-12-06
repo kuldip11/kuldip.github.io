@@ -46,7 +46,7 @@ export const AboutPageContent = () => (
               ))}
             </div>
 
-            <ActionLink className="mt-8" href={ROUTES.resume} variant="secondary">
+            <ActionLink className="mt-8" href={ROUTES.resumeDownload} download variant="secondary">
               {ABOUT_PAGE_CONTENT.resumeLabel}
             </ActionLink>
           </div>

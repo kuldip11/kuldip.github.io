@@ -1,7 +1,5 @@
-import { siteConfig } from '@/constants/site';
-
 export const HEADER_CONTENT = {
-  contactLabel: "Let's connect",
+  resumeLabel: 'Download résumé',
   mobileEyebrow: 'Navigation',
   mobileIntro: 'Explore my work, writing and experience.',
   openMenuLabel: 'Open navigation menu',
@@ -11,8 +9,4 @@ export const HEADER_CONTENT = {
   mainNavigationLabel: 'Main navigation',
   mobileNavigationLabel: 'Mobile navigation',
   mobileMainNavigationLabel: 'Mobile main navigation',
-  socialLinks: [
-    { label: 'GitHub', href: siteConfig.github },
-    { label: 'LinkedIn', href: siteConfig.linkedin },
-  ],
 } as const;

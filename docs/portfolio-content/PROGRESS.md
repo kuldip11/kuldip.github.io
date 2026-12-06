@@ -8,7 +8,7 @@
 ## Run 1
 
 - [x] Section 0 · Preflight and Servora asset import
-- [ ] Section 1 · Shared navigation, footer, CTA and résumé redirect
+- [x] Section 1 · Shared navigation, footer, CTA and résumé redirect
 - [ ] Section 2 · Home
 - [ ] Section 3 · SEO, metadata and verification
 

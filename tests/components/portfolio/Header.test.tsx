@@ -20,8 +20,7 @@ describe('Header', () => {
     expect(screen.getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '/projects');
     expect(screen.getByRole('link', { name: 'Articles' })).toHaveAttribute('href', '/articles');
     expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
-    expect(screen.getByRole('link', { name: 'Résumé' })).toHaveAttribute('href', '/resume');
-    expect(screen.getByRole('link', { name: /Let's Connect/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Download résumé' })).toHaveAttribute('href', '/resume.pdf');
   });
 
   it('highlights the navigation item for the current route', () => {
@@ -48,7 +47,7 @@ describe('Header', () => {
     render(<Header />);
     fireEvent.click(screen.getByRole('button', { name: 'Open navigation menu' }));
     const mobileNavigation = screen.getByRole('navigation', { name: 'Mobile main navigation' });
-    fireEvent.click(within(mobileNavigation).getByRole('link', { name: /Home01/ }));
+    fireEvent.click(within(mobileNavigation).getByRole('link', { name: 'Home' }));
     expect(mobileNavigation).not.toBeInTheDocument();
   });
 
@@ -58,8 +57,7 @@ describe('Header', () => {
 
     const drawer = screen.getByRole('complementary', { name: 'Mobile navigation' });
     const closeButton = within(drawer).getByRole('button', { name: 'Close navigation menu' });
-    const links = within(drawer).getAllByRole('link');
-    const last = links[links.length - 1];
+    const last = within(drawer).getAllByRole('button').at(-1)!;
 
     expect(closeButton).toHaveFocus();
     last.focus();

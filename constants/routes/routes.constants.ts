@@ -11,14 +11,12 @@ export const ROUTES = {
   project: (slug: string) => `/projects/${slug}`,
   articles: '/articles',
   article: (slug: string) => `/articles/${slug}`,
-  resume: '/resume',
   resumeDownload: '/resume.pdf',
 } as const;
 
 export const staticSitemapRoutes = [
   '',
   ROUTES.about,
-  ROUTES.resume,
   ROUTES.projects,
   ...(FEATURE_FLAGS.articles ? [ROUTES.articles] : []),
 ] as const;

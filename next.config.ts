@@ -34,6 +34,9 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/webp'],
   },
+  async redirects() {
+    return [{ source: '/resume', destination: '/resume.pdf', permanent: true }];
+  },
   async headers() {
     return [
       {

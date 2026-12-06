@@ -17,8 +17,11 @@ test.describe('Navigation', () => {
     await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'About' }).click();
     await expect(page).toHaveURL(/\/about$/);
 
-    await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Résumé' }).click();
-    await expect(page).toHaveURL(/\/resume$/);
+    await expect(page.getByRole('banner').getByRole('link', { name: 'Download résumé' })).toHaveAttribute(
+      'href',
+      '/resume.pdf',
+    );
+
   });
 
   test('marks the active primary route', async ({ page }) => {

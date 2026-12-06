@@ -5,7 +5,6 @@ const primaryRoutes = [
   '/projects',
   '/projects/servora',
   '/about',
-  '/resume',
   '/articles',
   '/articles/react-monorepo-shared-contracts-not-shared-everything',
 ] as const;

@@ -9,18 +9,13 @@ describe('Footer', () => {
     expect(container.querySelector('footer')).toHaveClass('bg-surface');
   });
 
-  it('links to the primary portfolio routes and selected work', () => {
+  it('links to the primary portfolio routes', () => {
     render(<Footer />);
 
     expect(screen.getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '/projects');
-    expect(screen.getAllByRole('link', { name: 'Articles' })[0]).toHaveAttribute('href', '/articles');
+    expect(screen.getByRole('link', { name: 'Articles' })).toHaveAttribute('href', '/articles');
     expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
-    expect(screen.getByRole('link', { name: 'Résumé' })).toHaveAttribute('href', '/resume');
-    expect(screen.getByRole('link', { name: 'Servora · Restaurant OS' })).toHaveAttribute('href', '/projects/servora');
-    expect(screen.getByRole('link', { name: 'TallyLite · Business App' })).toHaveAttribute(
-      'href',
-      '/projects/tallylite',
-    );
+    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
   });
 
   it('links to personal profiles', () => {
@@ -36,9 +31,8 @@ describe('Footer', () => {
     );
   });
 
-  it('provides distinct navigation landmarks', () => {
+  it('provides a footer navigation landmark', () => {
     render(<Footer />);
     expect(screen.getByRole('navigation', { name: 'Footer navigation' })).toBeInTheDocument();
-    expect(screen.getByRole('navigation', { name: 'Featured work' })).toBeInTheDocument();
   });
 });

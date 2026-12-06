@@ -8,7 +8,6 @@ const routes = [
   { name: 'projects', path: '/projects' },
   { name: 'servora', path: '/projects/servora' },
   { name: 'about', path: '/about' },
-  { name: 'resume', path: '/resume' },
   { name: 'articles', path: '/articles' },
   { name: 'article', path: '/articles/react-monorepo-shared-contracts-not-shared-everything' },
 ] as const;

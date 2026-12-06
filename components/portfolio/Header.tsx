@@ -7,6 +7,7 @@ import { ThemeToggle } from '@/components/theme/ThemeToggle';
 import { ActionLink, PageContainer } from '@/components/ui';
 import { HEADER_CONTENT } from '@/constants/data/header.constants';
 import { mainNavigation } from '@/constants/data/navigation.constants';
+import { ROUTES } from '@/constants/routes';
 import { siteConfig } from '@/constants/site';
 import { THEME_COPY } from '@/constants/ui/theme.constants';
 
@@ -88,23 +89,10 @@ export const Header = () => {
         </nav>
 
         <div className="flex items-center gap-3 justify-self-end max-nav:hidden">
-          <div className="flex items-center gap-3 text-[12px] font-semibold text-foreground-muted">
-            {HEADER_CONTENT.socialLinks.map((link) => (
-              <a
-                className="inline-flex min-h-11 items-center transition hover:text-foreground"
-                href={link.href}
-                key={link.label}
-                rel="me noopener noreferrer"
-                target="_blank"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-          <ThemeToggle />
-          <ActionLink className="px-4 py-2 text-[13px]" href={siteConfig.contactHref}>
-            {HEADER_CONTENT.contactLabel}
+          <ActionLink className="text-[13px]" href={ROUTES.resumeDownload} download>
+            {HEADER_CONTENT.resumeLabel}
           </ActionLink>
+          <ThemeToggle />
         </div>
 
         <button
@@ -138,7 +126,7 @@ export const Header = () => {
             ref={drawerRef}
             id="mobile-navigation-drawer"
             aria-label={HEADER_CONTENT.mobileNavigationLabel}
-            className="absolute top-0 right-0 flex h-[calc(100dvh-72px)] w-full max-w-[390px] flex-col border-l border-border bg-surface px-7 py-8 shadow-2xl"
+            className="absolute top-0 right-0 flex h-[calc(100dvh-72px)] w-full max-w-[390px] flex-col overflow-y-auto border-l border-border bg-surface px-7 py-8 shadow-2xl"
           >
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -160,27 +148,26 @@ export const Header = () => {
               </button>
             </div>
             <nav className="mt-8 grid" aria-label={HEADER_CONTENT.mobileMainNavigationLabel}>
-              {mainNavigation.map((item, index) => (
+              {mainNavigation.map((item) => (
                 <Link
                   aria-current={isNavigationItemActive(item.href) ? 'page' : undefined}
-                  className={`flex items-center justify-between border-b border-border py-4 text-[20px] font-semibold tracking-[-.02em] transition-colors ${isNavigationItemActive(item.href) ? 'text-primary' : 'text-foreground'}`}
+                  className={`flex items-center justify-between border-b border-border py-4 text-[20px] font-semibold tracking-[-.02em] transition-colors ${isNavigationItemActive(item.href) ? 'text-primary underline underline-offset-8' : 'text-foreground'}`}
                   href={item.href}
                   key={item.href}
                   onClick={() => setMenuOpen(false)}
                 >
                   <span>{item.label}</span>
-                  <span className="text-xs font-medium text-foreground-muted">0{index + 1}</span>
                 </Link>
               ))}
             </nav>
-            <div className="mt-auto border-t border-border pt-6">
-              <div className="mb-4 flex items-center justify-between">
+            <div className="mt-6 grid gap-4">
+              <ActionLink className="min-h-12 w-full px-5 text-[15px]" href={ROUTES.resumeDownload} download>
+                {HEADER_CONTENT.resumeLabel}
+              </ActionLink>
+              <div className="flex items-center justify-between">
                 <span className="text-[12px] font-semibold text-foreground-muted">{THEME_COPY.label}</span>
                 <ThemeToggle />
               </div>
-              <ActionLink className="min-h-12 w-full px-5 text-[15px]" href={siteConfig.contactHref}>
-                {HEADER_CONTENT.contactLabel}
-              </ActionLink>
             </div>
           </aside>
         </div>

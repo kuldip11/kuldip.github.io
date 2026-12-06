@@ -38,7 +38,7 @@ export const HOME_PAGE_CONTENT = {
     description:
       'My work has grown from frontend delivery into application architecture, product quality and end-to-end engineering ownership.',
     actionLabel: 'View résumé',
-    actionHref: ROUTES.resume,
+    actionHref: ROUTES.resumeDownload,
   },
   approach: {
     eyebrow: 'How I work',
