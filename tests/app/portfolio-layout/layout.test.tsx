@@ -5,7 +5,7 @@ import PortfolioLayout from '@/app/(portfolio)/layout';
 
 vi.mock('next/navigation', () => ({
   usePathname: () => '/',
-  useRouter: () => ({ push: vi.fn() }),
+  useRouter: () => ({ push: vi.fn(), prefetch: vi.fn() }),
 }));
 
 describe('PortfolioLayout', () => {

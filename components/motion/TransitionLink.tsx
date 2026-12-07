@@ -8,12 +8,17 @@ import type { ComponentProps } from 'react';
 
 let pending: { pathname: string; complete: () => void; transition: ViewTransition } | undefined;
 
-let navigate: ((href: string, options: { scroll?: boolean }) => void) | undefined;
+type MotionNavigation = {
+  push: (href: string, options: { scroll?: boolean }) => void;
+  prefetch: (href: string) => void;
+};
 
-export const registerMotionNavigation = (push: NonNullable<typeof navigate>) => {
-  navigate = push;
+let navigation: MotionNavigation | undefined;
+
+export const registerMotionNavigation = (router: MotionNavigation) => {
+  navigation = router;
   return () => {
-    if (navigate === push) navigate = undefined;
+    if (navigation === router) navigation = undefined;
   };
 };
 
@@ -25,15 +30,40 @@ export const completeRouteTransition = (pathname: string) => {
 
 export const TransitionLink = ({
   href,
+  onMouseEnter,
+  onFocus,
+  prefetch = false,
   ...props
 }: Omit<ComponentProps<typeof Link>, 'href' | 'onNavigate'> & { href: string }) => {
+  const warmRoute = () => {
+    const target = new URL(href, location.href);
+    if (
+      prefetch === false &&
+      target.origin === location.origin &&
+      target.pathname !== location.pathname &&
+      !target.hash
+    ) {
+      navigation?.prefetch(href);
+    }
+  };
+
   return (
     <Link
       {...props}
       href={href}
+      prefetch={prefetch}
+      onMouseEnter={(event) => {
+        onMouseEnter?.(event);
+        if (!event.defaultPrevented) warmRoute();
+      }}
+      onFocus={(event) => {
+        onFocus?.(event);
+        if (!event.defaultPrevented) warmRoute();
+      }}
       onNavigate={(event) => {
-        const push = navigate;
-        if (!push || !document.startViewTransition || !window.matchMedia(motionTokens.motionAllowed).matches) return;
+        const router = navigation;
+        if (!router || !document.startViewTransition || !window.matchMedia?.(motionTokens.motionAllowed).matches)
+          return;
 
         const target = new URL(href, location.href);
         if (target.pathname === location.pathname || target.hash) return;
@@ -57,7 +87,7 @@ export const TransitionLink = ({
                 transition.skipTransition();
                 complete();
               }, 600);
-              push(href, { scroll: props.scroll });
+              router.push(href, { scroll: props.scroll });
             }),
         );
         const cancelOnPreferenceChange = () => {

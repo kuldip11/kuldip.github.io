@@ -11,7 +11,7 @@ export const PortfolioMotion = () => {
   const previous = useRef(pathname);
   const router = useRouter();
 
-  useLayoutEffect(() => registerMotionNavigation((href, options) => router.push(href, options)), [router]);
+  useLayoutEffect(() => registerMotionNavigation(router), [router]);
 
   useLayoutEffect(() => {
     const changed = previous.current !== pathname;
