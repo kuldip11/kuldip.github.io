@@ -51,8 +51,10 @@ export const startPortfolioMotion = () => {
     const animation = animate(background, { transform: ['translateY(0)', 'translateY(40px)'] }, { ease: 'linear' });
     const unbind = scroll(animation, { target: background.parentElement });
     stopParallax = () => {
-      unbind();
+      // Motion detaches timelines by stopping them. Cancel first so it never
+      // tries to commit styles on a route or header already hidden by navigation.
       animation.cancel();
+      unbind();
     };
   };
   syncParallax();
@@ -96,8 +98,8 @@ export const startPortfolioMotion = () => {
       visual.textContent = counter.value;
     }
     counters.clear();
-    stopProgress?.();
     progressAnimation?.cancel();
+    stopProgress?.();
     for (const animation of animations) animation.cancel();
     animations.clear();
   };
