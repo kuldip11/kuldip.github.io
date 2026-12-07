@@ -1,5 +1,4 @@
-import Link from 'next/link';
-
+import { TransitionLink } from '@/components/motion/TransitionLink';
 import { AppIcon } from '@/components/portfolio/AppIcon';
 import { HOME_PAGE_CONTENT, HOME_PRINCIPLES } from '@/constants/pages/home.constants';
 
@@ -17,12 +16,12 @@ export const EngineeringPrinciples = () => (
           <p className="mt-5 max-w-[540px] text-[15px] leading-[1.7] text-foreground-secondary sm:text-[16px]">
             {HOME_PAGE_CONTENT.approach.description}
           </p>
-          <Link
+          <TransitionLink
             className="mt-7 inline-flex min-h-11 items-center gap-2 text-[13px] font-semibold text-primary"
             href={HOME_PAGE_CONTENT.approach.actionHref}
           >
             {HOME_PAGE_CONTENT.approach.actionLabel} <AppIcon name="arrow-right" className="size-4" />
-          </Link>
+          </TransitionLink>
         </div>
 
         <ol className="grid list-none gap-0 p-0">

@@ -1,5 +1,7 @@
+import { projectPart } from '@/components/motion/projectTransition';
 import { AppIcon } from '@/components/portfolio/AppIcon';
 import { ProjectVisual } from '@/components/portfolio/InnerPageUi';
+import { ProjectTags } from '@/components/projects/ProjectTags';
 import { PROJECT_DETAIL_CONTENT } from '@/constants/pages/projects.constants';
 import type { ProjectDefinition } from '@/types/project.types';
 
@@ -18,11 +20,13 @@ export const ProjectHero = ({ project }: { project: ProjectDefinition }) => {
           </div>
           <p className="mt-6 text-[12px] font-bold tracking-[.14em] text-secondary uppercase">{caseStudy.eyebrow}</p>
           <h1
+            {...projectPart(project.slug, 'title')}
             aria-label={project.seoTitle}
             className="mt-3 max-w-[760px] text-[clamp(2.25rem,5.25vw,4rem)] leading-[1.04] font-semibold tracking-[-.05em] text-foreground"
           >
             {project.name}
           </h1>
+          <ProjectTags project={project} />
           <p className="mt-5 max-w-[690px] text-[17px] leading-[1.58] font-medium text-foreground-secondary sm:text-[19px]">
             {project.title}
           </p>
@@ -49,7 +53,10 @@ export const ProjectHero = ({ project }: { project: ProjectDefinition }) => {
           </div>
         </div>
         <div className="rounded-[28px] bg-primary-soft p-5 sm:p-8">
-          <div className="overflow-hidden rounded-[22px] border border-primary-muted bg-foreground p-3 shadow-feature sm:p-5">
+          <div
+            {...projectPart(project.slug, 'art')}
+            className="overflow-hidden rounded-[22px] border border-primary-muted bg-foreground p-3 shadow-feature sm:p-5"
+          >
             <ProjectVisual variant={caseStudy.visualVariant} />
           </div>
         </div>

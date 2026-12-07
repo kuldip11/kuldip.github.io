@@ -1,5 +1,4 @@
-import Link from 'next/link';
-
+import { TransitionLink } from '@/components/motion/TransitionLink';
 import { AppIcon } from '@/components/portfolio/AppIcon';
 import { projects } from '@/constants/data/projects';
 import { PROJECT_DETAIL_CONTENT } from '@/constants/pages/projects.constants';
@@ -24,7 +23,7 @@ export const ProjectClosing = ({ project }: { project: ProjectDefinition }) => {
         </div>
 
         {nextProject ? (
-          <Link
+          <TransitionLink
             className="group rounded-[22px] border border-border bg-surface-muted p-6 transition hover:border-border-strong hover:bg-surface"
             href={ROUTES.project(nextProject.slug)}
           >
@@ -43,7 +42,7 @@ export const ProjectClosing = ({ project }: { project: ProjectDefinition }) => {
                 className="size-5 text-primary transition-transform group-hover:translate-x-1"
               />
             </span>
-          </Link>
+          </TransitionLink>
         ) : null}
       </div>
     </section>

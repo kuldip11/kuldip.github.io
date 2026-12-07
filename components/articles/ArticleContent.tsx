@@ -1,5 +1,4 @@
-import Link from 'next/link';
-
+import { TransitionLink } from '@/components/motion/TransitionLink';
 import { AppIcon } from '@/components/portfolio/AppIcon';
 import { ARTICLE_DETAIL_CONTENT } from '@/constants/pages/article-details.constants';
 import { ROUTES } from '@/constants/routes';
@@ -35,20 +34,25 @@ export const ArticleContent = ({ article }: { article: ArticleDefinition }) => {
   };
 
   return (
-    <main id="main-content" tabIndex={-1} className="min-h-screen bg-page text-foreground">
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="min-h-screen bg-page text-foreground"
+      data-portfolio-motion="inner"
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       <article className="mx-auto w-full max-w-[1180px] px-5 py-14 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
-        <Link
+        <TransitionLink
           className="inline-flex min-h-11 items-center gap-2 text-[12px] font-semibold text-foreground-muted transition hover:text-primary"
           href={ROUTES.articles}
         >
           <AppIcon name="arrow-left" className="size-4" />
           {ARTICLE_DETAIL_CONTENT.backLabel}
-        </Link>
+        </TransitionLink>
 
         <header className="mx-auto mt-12 max-w-[900px] text-center sm:mt-16">
           <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] font-semibold text-foreground-muted">
@@ -157,12 +161,12 @@ export const ArticleContent = ({ article }: { article: ArticleDefinition }) => {
               {siteConfig.name} · {siteConfig.role}
             </p>
           </div>
-          <Link
+          <TransitionLink
             className="inline-flex min-h-11 items-center gap-2 text-[13px] font-semibold text-primary"
             href={ROUTES.projects}
           >
             {ARTICLE_DETAIL_CONTENT.projectsCtaLabel} <AppIcon name="arrow-right" className="size-4" />
-          </Link>
+          </TransitionLink>
         </footer>
       </article>
     </main>

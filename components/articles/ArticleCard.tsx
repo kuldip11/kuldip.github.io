@@ -1,5 +1,4 @@
-import Link from 'next/link';
-
+import { TransitionLink } from '@/components/motion/TransitionLink';
 import { AppIcon } from '@/components/portfolio/AppIcon';
 import { ROUTES } from '@/constants/routes';
 import type { ArticleCardDefinition } from '@/types/article.types';
@@ -18,7 +17,7 @@ export const ArticleCard = ({ article, index }: { article: ArticleCardDefinition
         <span>{article.readingTime}</span>
       </div>
       <h2 className="mt-3 max-w-[760px] text-[clamp(1.65rem,3vw,2.4rem)] leading-[1.08] font-semibold tracking-[-.04em] text-foreground transition group-hover:text-primary">
-        <Link href={ROUTES.article(article.slug)}>{article.title}</Link>
+        <TransitionLink href={ROUTES.article(article.slug)}>{article.title}</TransitionLink>
       </h2>
       <p className="mt-4 max-w-[780px] text-[14px] leading-7 text-foreground-secondary sm:text-[15px]">
         {article.description}
@@ -32,12 +31,12 @@ export const ArticleCard = ({ article, index }: { article: ArticleCardDefinition
       </div>
     </div>
 
-    <Link
+    <TransitionLink
       className="inline-flex size-11 items-center justify-center rounded-full border border-border-strong text-foreground-secondary transition group-hover:border-primary-muted group-hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       href={ROUTES.article(article.slug)}
       aria-label={`Read ${article.title}`}
     >
       <AppIcon name="arrow-right" className="size-4" />
-    </Link>
+    </TransitionLink>
   </article>
 );
