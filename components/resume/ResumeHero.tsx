@@ -1,6 +1,7 @@
 import Image from 'next/image';
 
 import { AppIcon } from '@/components/portfolio/AppIcon';
+import { ActionLink } from '@/components/ui';
 import { RESUME_PAGE_CONTENT } from '@/constants/pages/resume.constants';
 import { ROUTES } from '@/constants/routes';
 import { siteConfig } from '@/constants/site';
@@ -19,12 +20,9 @@ export const ResumeHero = () => (
         {RESUME_PAGE_CONTENT.intro}
       </p>
       <div className="mt-7 flex flex-wrap gap-3">
-        <a
-          className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-primary px-5 text-[14px] font-semibold text-primary-foreground transition hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          href={ROUTES.resumeDownload}
-        >
-          {RESUME_PAGE_CONTENT.actions.downloadLabel} <AppIcon name="arrow-right" className="size-4" />
-        </a>
+        <ActionLink className="min-h-12 px-5" href={ROUTES.resumeDownload} download>
+          {RESUME_PAGE_CONTENT.actions.downloadLabel}
+        </ActionLink>
         <a
           className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-border-strong bg-surface px-5 text-[14px] font-semibold text-foreground transition hover:border-primary-muted hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           href={siteConfig.linkedin}

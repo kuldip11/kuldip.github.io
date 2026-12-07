@@ -117,3 +117,190 @@ li {
     scroll-behavior: auto !important;
   }
 }
+
+[data-motion-reveal='mask'] {
+  overflow: clip;
+  overflow-clip-margin: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  [data-motion-tilt] {
+    transition: transform var(--motion-standard) var(--motion-out);
+  }
+
+  [data-motion-tilt]:hover {
+    transform: perspective(650px) rotateX(5deg) rotateY(-5deg) translateY(-3px);
+  }
+
+  [data-motion-roll] {
+    display: inline-grid;
+    overflow: clip;
+  }
+
+  [data-motion-roll] > span {
+    grid-area: 1 / 1;
+    transition: transform var(--motion-standard) var(--motion-out);
+  }
+
+  [data-motion-roll] > span + span {
+    transform: translateY(110%);
+  }
+
+  a:hover [data-motion-roll] > span:first-child,
+  a:focus-visible [data-motion-roll] > span:first-child {
+    transform: translateY(-110%);
+  }
+
+  a:hover [data-motion-roll] > span + span,
+  a:focus-visible [data-motion-roll] > span + span {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  [data-motion-roll] > span + span {
+    display: none;
+  }
+}
+
+.portfolio-pointer {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 55;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--motion-micro) var(--motion-out);
+}
+
+.portfolio-pointer::before {
+  content: '';
+  position: absolute;
+  inset: -12px auto auto -12px;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--color-primary);
+  border-radius: 50%;
+  opacity: 0.45;
+}
+
+.experience-track {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (min-height: 720px) {
+  .experience-story {
+    display: grid;
+    grid-template-columns: minmax(125px, 0.24fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .experience-rail {
+    position: sticky;
+    top: 112px;
+  }
+
+  .experience-roles {
+    margin-top: 0;
+  }
+
+  .experience-track {
+    display: block;
+    position: relative;
+    margin-top: 20px;
+    height: 96px;
+    width: 2px;
+    background: var(--color-border);
+  }
+
+  .experience-track > span {
+    position: absolute;
+    inset: 0;
+    background: var(--color-primary);
+    transform-origin: top;
+    transform: scaleY(0);
+  }
+}
+
+.portfolio-nav-link::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--motion-micro) var(--motion-out);
+}
+
+.portfolio-nav-link:is([aria-current='page'], :hover, :focus-visible)::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-route-transition] {
+    view-transition-name: none;
+  }
+
+  html[data-route-transition] main#main-content {
+    view-transition-name: portfolio-route;
+  }
+
+  html[data-route-transition] [data-project-part] {
+    view-transition-name: var(--project-transition-name);
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: var(--motion-standard);
+    animation-timing-function: var(--motion-in-out);
+  }
+
+  ::view-transition-old(portfolio-route) {
+    animation: portfolio-route-out var(--motion-micro) var(--motion-out) both;
+  }
+
+  ::view-transition-new(portfolio-route) {
+    animation: portfolio-route-in var(--motion-standard) var(--motion-out) both;
+  }
+}
+
+@keyframes portfolio-route-out {
+  to {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes portfolio-route-in {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion-press-group] a,
+  a[data-motion-press] {
+    transition-property: color, background-color, border-color, scale;
+    transition-duration: var(--motion-micro);
+    transition-timing-function: var(--motion-out);
+  }
+
+  [data-motion-press-group] a:active,
+  a[data-motion-press]:active {
+    scale: 0.97;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  [data-motion-preview-art] {
+    transition: scale var(--motion-standard) var(--motion-out);
+  }
+
+  [data-motion-preview]:hover [data-motion-preview-art] {
+    scale: 1.04;
+  }
+}

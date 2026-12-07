@@ -10,7 +10,12 @@ import { ResumeSkills } from './ResumeSkills';
 import { ResumeSummary } from './ResumeSummary';
 
 export const ResumePageContent = () => (
-  <main id="main-content" tabIndex={-1} className="min-h-screen overflow-x-clip bg-page text-foreground">
+  <main
+    id="main-content"
+    tabIndex={-1}
+    className="min-h-screen overflow-x-clip bg-page text-foreground"
+    data-portfolio-motion="inner"
+  >
     <article className="mx-auto w-full max-w-[1280px] min-w-0 px-5 py-16 sm:px-8 sm:py-20 lg:px-10 lg:py-24">
       <ResumeHero />
       <ResumeMetrics />

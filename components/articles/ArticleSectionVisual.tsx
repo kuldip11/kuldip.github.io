@@ -13,7 +13,10 @@ const FlowNode = ({ label, active = false }: { label: string; active?: boolean }
 );
 
 const VisualShell = ({ children }: { children: ReactNode }) => (
-  <div className="relative min-h-[260px] overflow-hidden rounded-card border border-border bg-surface-muted p-5 sm:p-6">
+  <div
+    data-motion-reveal=""
+    className="relative min-h-[260px] overflow-hidden rounded-card border border-border bg-surface-muted p-5 sm:p-6"
+  >
     {children}
   </div>
 );

@@ -11,7 +11,7 @@ const articleCards = articles.map((article) => ({
 })) satisfies readonly ArticleCardDefinition[];
 
 export const ArticlesPageContent = () => (
-  <main id="main-content" tabIndex={-1} className="min-h-screen bg-page text-foreground">
+  <main id="main-content" tabIndex={-1} className="min-h-screen bg-page text-foreground" data-portfolio-motion="inner">
     <section className="mx-auto w-full max-w-[1120px] px-5 py-16 sm:px-8 sm:py-24 lg:px-10 lg:py-28">
       <ArticleHero />
       <div className="flex items-center justify-between gap-4 border-b border-border py-5 text-[11px] font-semibold tracking-[.12em] text-foreground-muted uppercase">
