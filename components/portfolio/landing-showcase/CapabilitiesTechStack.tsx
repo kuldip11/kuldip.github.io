@@ -17,7 +17,7 @@ export const LandingCapabilities = () => (
           {HOME_PAGE_CONTENT.capabilities.description}
         </p>
 
-        <div className="mt-10 grid gap-7 sm:grid-cols-3">
+        <div className="mt-10 grid gap-7 sm:grid-cols-3" data-motion-stagger="">
           {HOME_CAPABILITIES.map((capability, index) => (
             <article className="border-t border-border pt-5" key={capability.id}>
               <div className="flex items-center justify-between gap-4">

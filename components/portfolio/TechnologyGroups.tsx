@@ -34,32 +34,34 @@ export const TechnologyGroups = ({ groups }: { groups: readonly TechnologyGroup[
           </span>
           {group.label}
         </h3>
-        <ul className="flex min-w-0 list-none flex-wrap gap-2 p-0">
+        <ul data-motion-stagger="" className="flex min-w-0 list-none flex-wrap gap-2 p-0">
           {group.items.map((name) => {
             const logo = toolLogos.get(name);
             return (
-              <li
-                className="inline-flex min-h-9 max-w-full items-center gap-2 rounded-lg border border-border bg-page px-3 py-1.5 text-sm font-medium text-foreground"
-                key={name}
-              >
-                {logo &&
-                  (logo.monochrome ? (
-                    <span
-                      aria-hidden="true"
-                      className="size-4 shrink-0 bg-foreground mask-contain mask-center mask-no-repeat"
-                      style={{ maskImage: `url(/tech-icons/${logo.slug}.svg)` }}
-                    />
-                  ) : (
-                    <img
-                      src={`/tech-icons/${logo.slug}.svg`}
-                      alt=""
-                      width="16"
-                      height="16"
-                      loading="lazy"
-                      className="size-4 shrink-0 object-contain"
-                    />
-                  ))}
-                {name}
+              <li className="max-w-full" key={name}>
+                <span
+                  data-motion-tilt=""
+                  className="inline-flex min-h-9 max-w-full items-center gap-2 rounded-lg border border-border bg-page px-3 py-1.5 text-sm font-medium text-foreground"
+                >
+                  {logo &&
+                    (logo.monochrome ? (
+                      <span
+                        aria-hidden="true"
+                        className="size-4 shrink-0 bg-foreground mask-contain mask-center mask-no-repeat"
+                        style={{ maskImage: `url(/tech-icons/${logo.slug}.svg)` }}
+                      />
+                    ) : (
+                      <img
+                        src={`/tech-icons/${logo.slug}.svg`}
+                        alt=""
+                        width="16"
+                        height="16"
+                        loading="lazy"
+                        className="size-4 shrink-0 object-contain"
+                      />
+                    ))}
+                  {name}
+                </span>
               </li>
             );
           })}
