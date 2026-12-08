@@ -6,7 +6,6 @@ export const HEADER_CONTENT = {
   mobileIntro: 'Explore my work, writing and experience.',
   openMenuLabel: 'Open navigation menu',
   closeMenuLabel: 'Close navigation menu',
-  menuOpenLabel: 'Navigation menu is open',
   dismissMenuLabel: 'Dismiss navigation menu',
   mainNavigationLabel: 'Main navigation',
   mobileNavigationLabel: 'Mobile navigation',

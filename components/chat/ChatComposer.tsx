@@ -3,6 +3,8 @@ import { Button } from '@/components/ui';
 import { chatbotConfig } from '@/constants/chatbot';
 import { CHAT_UI_COPY } from '@/constants/pages/chat.constants';
 
+import styles from './ChatComposer.module.css';
+
 import type { FormEvent, RefObject } from 'react';
 
 export const ChatComposer = ({
@@ -18,14 +20,14 @@ export const ChatComposer = ({
   onInput: (value: string) => void;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
 }) => (
-  <div className="border-t border-border bg-surface p-4 sm:p-5">
+  <div className="shrink-0 border-t border-border bg-surface p-4 max-phone:pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-5">
     <form
       className="flex items-center gap-2 rounded-2xl border border-border-strong bg-surface-raised p-1.5 pl-4 transition focus-within:border-primary focus-within:ring-3 focus-within:ring-primary-soft"
       onSubmit={onSubmit}
     >
       <input
         aria-label={CHAT_UI_COPY.inputLabel}
-        className="min-w-0 flex-1 bg-transparent py-2 text-[14px] text-foreground outline-none placeholder:text-foreground-muted"
+        className={`min-w-0 flex-1 bg-transparent py-2 text-base text-foreground placeholder:text-foreground-muted phone:text-sm ${styles.input}`}
         maxLength={chatbotConfig.maxMessageLength}
         onChange={(event) => onInput(event.target.value)}
         placeholder={chatbotConfig.placeholder}

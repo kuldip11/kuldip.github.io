@@ -17,20 +17,9 @@ export const usePortfolioChat = () => {
   const [error, setError] = useState('');
   const [stateToken, setStateToken] = useState('');
   const nextId = useRef(1);
-  const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const launcherRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    inputRef.current?.focus();
-  }, [open]);
-
-  useEffect(() => {
-    if (!open) return;
-    endRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
-  }, [messages, loading, open]);
 
   useEffect(() => {
     if (!open) return;
@@ -104,7 +93,6 @@ export const usePortfolioChat = () => {
     loading,
     error,
     rootRef,
-    endRef,
     inputRef,
     launcherRef,
     setInput,

@@ -52,7 +52,7 @@ describe('Header', () => {
     render(<Header />);
     fireEvent.click(screen.getByRole('button', { name: 'Open navigation menu' }));
     const mobileNavigation = screen.getByRole('navigation', { name: 'Mobile main navigation' });
-    fireEvent.click(within(mobileNavigation).getByRole('link', { name: /Home01/ }));
+    fireEvent.click(within(mobileNavigation).getByRole('link', { name: 'Home' }));
     expect(mobileNavigation).not.toBeInTheDocument();
   });
 

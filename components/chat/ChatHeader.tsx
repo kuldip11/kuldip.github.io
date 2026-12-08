@@ -4,7 +4,7 @@ import { chatbotConfig } from '@/constants/chatbot';
 import { CHAT_UI_COPY } from '@/constants/pages/chat.constants';
 
 export const ChatHeader = ({ onClose }: { onClose: () => void }) => (
-  <div className="border-b border-border bg-surface px-5 py-4 sm:px-6 sm:py-5">
+  <div className="shrink-0 border-b border-border bg-surface px-5 py-4 max-phone:pt-[max(1rem,env(safe-area-inset-top))] sm:px-6 sm:py-5">
     <div className="flex items-start justify-between gap-4">
       <div className="flex min-w-0 items-center gap-3">
         <div className="grid size-11 shrink-0 place-items-center rounded-2xl bg-primary-soft text-primary">

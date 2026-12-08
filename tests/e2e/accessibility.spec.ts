@@ -77,6 +77,7 @@ test.describe('Accessibility basics', () => {
 
     const drawer = page.getByRole('navigation', { name: 'Mobile main navigation' });
     await expect(drawer).toBeVisible();
+    await expect(page.locator('button[aria-controls="mobile-navigation-drawer"]')).toBeHidden();
 
     const closeButton = page.getByRole('button', { name: 'Close navigation menu' });
     await expect(closeButton).toBeFocused();
@@ -91,5 +92,56 @@ test.describe('Accessibility basics', () => {
     await page.keyboard.press('Escape');
     await expect(drawer).toBeHidden();
     await expect(trigger).toBeFocused();
+
+    await trigger.click();
+    await closeButton.click();
+    await expect(drawer).toBeHidden();
+    await expect(trigger).toBeFocused();
+  });
+
+  test('mobile navigation covers the phone viewport and only scrolls when its content needs room', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await page.evaluate(() => window.scrollTo(0, 300));
+    const pageScroll = await page.evaluate(() => window.scrollY);
+    await page.getByRole('button', { name: 'Open navigation menu' }).evaluate((button: HTMLButtonElement) => {
+      button.click();
+    });
+
+    const drawer = page.getByRole('complementary', { name: 'Mobile navigation' });
+    await expect(drawer).toBeVisible();
+    expect(await drawer.boundingBox()).toEqual({ x: 0, y: 0, width: 390, height: 844 });
+    expect(await drawer.evaluate((element) => element.scrollHeight)).toBe(844);
+    await page.mouse.move(200, 780);
+    await page.mouse.wheel(0, 600);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(pageScroll);
+
+    await page.setViewportSize({ width: 390, height: 350 });
+    const download = drawer.getByRole('link', { name: 'Download résumé' });
+    await download.scrollIntoViewIfNeeded();
+    await expect(download).toBeInViewport();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(pageScroll);
+  });
+
+  test('mobile chat fills the viewport with a single composer focus indicator', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 720 });
+    await page.goto('/');
+
+    const launcher = page.getByRole('button', { name: 'Open portfolio assistant' });
+    await launcher.click();
+    const chat = page.getByRole('dialog', { name: 'Portfolio assistant' });
+    await expect(chat).toBeFocused();
+    await expect(chat).toHaveAttribute('aria-modal', 'true');
+    expect(await chat.boundingBox()).toEqual({ x: 0, y: 0, width: 390, height: 720 });
+
+    const input = chat.getByRole('textbox');
+    await input.focus();
+    await expect(input).toHaveCSS('outline-style', 'none');
+    await expect(chat.locator('form')).not.toHaveCSS('box-shadow', 'none');
+
+    await chat.getByRole('button', { name: 'Close portfolio assistant' }).click();
+    await expect(chat).toBeHidden();
+    await expect(launcher).toBeFocused();
   });
 });

@@ -16,7 +16,6 @@ export const PortfolioChat = () => {
     loading,
     error,
     rootRef,
-    endRef,
     inputRef,
     launcherRef,
     setInput,
@@ -37,7 +36,6 @@ export const PortfolioChat = () => {
           input={input}
           loading={loading}
           error={error}
-          endRef={endRef}
           inputRef={inputRef}
           onClose={close}
           onInput={setInput}
