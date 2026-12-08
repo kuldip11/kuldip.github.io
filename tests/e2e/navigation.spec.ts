@@ -28,6 +28,22 @@ test.describe('Navigation', () => {
     await expect(page).toHaveURL(/\/resume$/);
   });
 
+  test('detaches scroll animations when reduced motion changes during navigation', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    const progress = page.locator('[data-motion-progress]');
+    const activeAnimations = () => progress.evaluate((element) => element.getAnimations().length);
+
+    await expect.poll(activeAnimations).toBeGreaterThan(0);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await expect.poll(activeAnimations).toBe(0);
+
+    await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Projects' }).click();
+    await expect(page).toHaveURL(/\/projects$/);
+    await expect(page.getByRole('main').getByRole('heading', { level: 1 })).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
   test('marks the active primary route', async ({ page }) => {
     await page.goto('/projects/servora');
     await expect(

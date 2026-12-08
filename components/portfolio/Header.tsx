@@ -1,8 +1,8 @@
 'use client';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
+import { TransitionLink } from '@/components/motion/TransitionLink';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
 import { ActionLink, PageContainer } from '@/components/ui';
 import { HEADER_CONTENT } from '@/constants/data/header.constants';
@@ -61,15 +61,20 @@ export const Header = () => {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/80 bg-surface/90 backdrop-blur-xl">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-0.5 origin-left [transform:scaleX(0)] bg-primary motion-reduce:hidden"
+        data-motion-progress=""
+      />
       <PageContainer className="grid h-[72px] grid-cols-[1fr_auto_1fr] items-center max-nav:grid-cols-[1fr_auto]">
-        <Link className="w-max leading-none" href="/" aria-label={`${siteConfig.name}, home`}>
+        <TransitionLink className="w-max leading-none" href="/" aria-label={`${siteConfig.name}, home`}>
           <span className="block text-[16px] font-bold tracking-[-.03em] text-foreground sm:text-[17px]">
             {siteConfig.name}
           </span>
           <span className="mt-1 block text-[11px] font-medium tracking-[.01em] text-foreground-muted">
             {siteConfig.role}
           </span>
-        </Link>
+        </TransitionLink>
 
         <nav
           className="flex items-center gap-7 text-[13px] font-medium text-foreground-secondary max-nav:hidden"
@@ -78,14 +83,14 @@ export const Header = () => {
           {mainNavigation.map((item) => {
             const active = isNavigationItemActive(item.href);
             return (
-              <Link
+              <TransitionLink
                 aria-current={active ? 'page' : undefined}
-                className={`relative py-2 transition-colors hover:text-foreground ${active ? 'text-foreground after:absolute after:right-0 after:bottom-0 after:left-0 after:h-0.5 after:rounded-full after:bg-primary' : ''}`}
+                className={`portfolio-nav-link relative py-2 transition-colors hover:text-foreground ${active ? 'text-foreground' : ''}`}
                 href={item.href}
                 key={item.href}
               >
                 {item.label}
-              </Link>
+              </TransitionLink>
             );
           })}
         </nav>
@@ -164,7 +169,7 @@ export const Header = () => {
             </div>
             <nav className="mt-8 grid" aria-label={HEADER_CONTENT.mobileMainNavigationLabel}>
               {mainNavigation.map((item, index) => (
-                <Link
+                <TransitionLink
                   aria-current={isNavigationItemActive(item.href) ? 'page' : undefined}
                   className={`flex items-center justify-between border-b border-border py-4 text-[20px] font-semibold tracking-[-.02em] transition-colors ${isNavigationItemActive(item.href) ? 'text-primary' : 'text-foreground'}`}
                   href={item.href}
@@ -173,7 +178,7 @@ export const Header = () => {
                 >
                   <span>{item.label}</span>
                   <span className="text-xs font-medium text-foreground-muted">0{index + 1}</span>
-                </Link>
+                </TransitionLink>
               ))}
             </nav>
             <div className="mt-auto border-t border-border pt-6">

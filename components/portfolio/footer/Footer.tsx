@@ -1,5 +1,4 @@
-import Link from 'next/link';
-
+import { TransitionLink } from '@/components/motion/TransitionLink';
 import { ActionLink, PageContainer, SocialLink } from '@/components/ui';
 import {
   FOOTER_CONTENT,
@@ -35,10 +34,10 @@ export const Footer = () => (
 
     <PageContainer className="grid gap-10 py-12 md:grid-cols-[1.2fr_.8fr_.8fr]">
       <div>
-        <Link className="inline-block" href="/" aria-label={`${siteConfig.name}, home`}>
+        <TransitionLink className="inline-block" href="/" aria-label={`${siteConfig.name}, home`}>
           <span className="block text-[20px] font-semibold tracking-[-.035em] text-foreground">{siteConfig.name}</span>
           <span className="mt-1 block text-[13px] text-foreground-muted">{siteConfig.role}</span>
-        </Link>
+        </TransitionLink>
         <p className="mt-5 max-w-[390px] text-[14px] leading-[1.7] text-foreground-secondary">{FOOTER_CONTENT.intro}</p>
         <div className="mt-6 flex flex-wrap gap-3">
           {footerSocialLinks.map((link) => {
@@ -59,9 +58,9 @@ export const Footer = () => (
           {footerQuickLinks.map((item) => (
             <li key={item.label}>
               {item.href ? (
-                <Link className={linkClass} href={item.href}>
+                <TransitionLink className={linkClass} href={item.href}>
                   {item.label}
-                </Link>
+                </TransitionLink>
               ) : null}
             </li>
           ))}
@@ -81,9 +80,9 @@ export const Footer = () => (
                     {item.label}
                   </a>
                 ) : (
-                  <Link className={linkClass} href={item.href}>
+                  <TransitionLink className={linkClass} href={item.href}>
                     {item.label}
-                  </Link>
+                  </TransitionLink>
                 )
               ) : null}
             </li>

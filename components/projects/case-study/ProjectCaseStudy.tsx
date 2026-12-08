@@ -1,5 +1,4 @@
-import Link from 'next/link';
-
+import { TransitionLink } from '@/components/motion/TransitionLink';
 import { AppIcon } from '@/components/portfolio/AppIcon';
 import { PROJECT_DETAIL_CONTENT } from '@/constants/pages/project-details.constants';
 import { ROUTES } from '@/constants/routes';
@@ -33,19 +32,24 @@ export const ProjectCaseStudy = ({ project }: { project: ProjectDefinition }) =>
   };
 
   return (
-    <main id="main-content" tabIndex={-1} className="min-h-screen bg-page text-foreground">
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="min-h-screen bg-page text-foreground"
+      data-portfolio-motion="inner"
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <article className="mx-auto w-full max-w-[1280px] px-5 py-8 sm:px-8 sm:py-10 lg:px-10">
-        <Link
+        <TransitionLink
           className="inline-flex min-h-11 items-center gap-2 text-[12px] font-semibold text-foreground-muted transition hover:text-primary"
           href={ROUTES.projects}
         >
           <AppIcon name="arrow-left" className="size-4" />
           {PROJECT_DETAIL_CONTENT.backLabel}
-        </Link>
+        </TransitionLink>
         <ProjectHero project={project} />
         <ProjectMetrics metrics={project.caseStudy.metrics} />
         <ProjectNavigation items={project.caseStudy.navigation} />

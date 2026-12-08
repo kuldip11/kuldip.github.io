@@ -1,5 +1,7 @@
+import { projectPart } from '@/components/motion/projectTransition';
 import { ProjectVisual } from '@/components/portfolio/InnerPageUi';
 import { ProjectCard } from '@/components/projects/ProjectCard';
+import { ProjectTags } from '@/components/projects/ProjectTags';
 import { ActionLink, Badge, PageContainer, Section, SectionHeading, SurfaceCard } from '@/components/ui';
 import { FEATURE_FLAGS } from '@/constants/config/feature-flags.constants';
 import { projects } from '@/constants/data/projects';
@@ -9,7 +11,7 @@ import { ROUTES } from '@/constants/routes';
 const [featuredProject, ...otherProjects] = projects;
 
 export const ProjectsPageContent = () => (
-  <main id="main-content" tabIndex={-1} className="min-h-screen bg-page text-foreground">
+  <main id="main-content" tabIndex={-1} className="min-h-screen bg-page text-foreground" data-portfolio-motion="inner">
     <Section className="pt-16 pb-12 sm:pt-20 sm:pb-16 lg:pt-24">
       <PageContainer>
         <p className="text-[12px] font-bold tracking-[.16em] text-primary uppercase">{PROJECTS_PAGE_CONTENT.eyebrow}</p>
@@ -38,9 +40,13 @@ export const ProjectsPageContent = () => (
                 <Badge>{PROJECTS_PAGE_CONTENT.featuredLabel}</Badge>
                 <span className="text-[12px] font-medium text-foreground-muted">{featuredProject.category}</span>
               </div>
-              <h2 className="mt-6 text-[clamp(1.75rem,3vw,2.625rem)] leading-tight font-semibold tracking-[-.06em] text-foreground">
+              <h2
+                {...projectPart(featuredProject.slug, 'title')}
+                className="mt-6 text-[clamp(1.75rem,3vw,2.625rem)] leading-tight font-semibold tracking-[-.06em] text-foreground"
+              >
                 {featuredProject.name}
               </h2>
+              <ProjectTags project={featuredProject} />
               <p className="mt-5 max-w-[620px] text-[15px] leading-[1.72] text-foreground-secondary sm:text-[16px]">
                 {featuredProject.description}
               </p>
@@ -60,7 +66,10 @@ export const ProjectsPageContent = () => (
               </ActionLink>
             </div>
             <div className="min-h-[340px] bg-primary-soft p-5 sm:min-h-[430px] sm:p-8 lg:min-h-[520px] lg:p-10">
-              <div className="h-full min-h-[300px] overflow-hidden rounded-[24px] border border-primary-muted bg-foreground p-3 shadow-feature sm:min-h-[360px] sm:p-5 lg:min-h-[440px]">
+              <div
+                {...projectPart(featuredProject.slug, 'art')}
+                className="h-full min-h-[300px] overflow-hidden rounded-[24px] border border-primary-muted bg-foreground p-3 shadow-feature sm:min-h-[360px] sm:p-5 lg:min-h-[440px]"
+              >
                 <ProjectVisual variant={featuredProject.caseStudy.visualVariant} />
               </div>
             </div>

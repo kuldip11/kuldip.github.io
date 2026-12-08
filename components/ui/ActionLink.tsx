@@ -1,5 +1,4 @@
-import Link from 'next/link';
-
+import { TransitionLink } from '@/components/motion/TransitionLink';
 import { AppIcon } from '@/components/portfolio/AppIcon';
 
 import type { ReactNode } from 'react';
@@ -31,13 +30,20 @@ export const ActionLink = ({
   const isHttpExternal = external || /^https?:\/\//.test(href);
   const isNativeHref = download || isHttpExternal || href.startsWith('mailto:') || href.startsWith('tel:');
   const classes =
-    `inline-flex min-h-11 w-max items-center justify-center gap-2 text-[14px] font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${variantClasses[variant]} ${className}`.trim();
+    `group inline-flex min-h-11 w-max items-center justify-center gap-2 text-[14px] font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${variantClasses[variant]} ${className}`.trim();
   const content = (
     <>
-      {children}
+      {variant === 'text' && typeof children === 'string' ? (
+        <span data-motion-roll="">
+          <span>{children}</span>
+          <span aria-hidden="true">{children}</span>
+        </span>
+      ) : (
+        children
+      )}
       <AppIcon
         name={download ? 'arrow-down' : isHttpExternal ? 'arrow-up-right' : 'arrow-right'}
-        className="size-4 shrink-0"
+        className={`size-5 shrink-0 motion-safe:transition-transform ${download ? 'motion-safe:group-hover:translate-y-1 motion-safe:group-focus-visible:translate-y-1' : 'motion-safe:group-hover:translate-x-1 motion-safe:group-focus-visible:translate-x-1'}`}
       />
     </>
   );
@@ -47,6 +53,7 @@ export const ActionLink = ({
       <a
         className={classes}
         href={href}
+        data-motion-press=""
         download={download || undefined}
         rel={isHttpExternal ? 'noreferrer' : undefined}
         target={isHttpExternal ? '_blank' : undefined}
@@ -57,8 +64,8 @@ export const ActionLink = ({
   }
 
   return (
-    <Link className={classes} href={href}>
+    <TransitionLink className={classes} href={href} data-motion-press="">
       {content}
-    </Link>
+    </TransitionLink>
   );
 };

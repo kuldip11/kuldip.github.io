@@ -1,6 +1,7 @@
-import Link from 'next/link';
-
+import { projectPart } from '@/components/motion/projectTransition';
+import { TransitionLink } from '@/components/motion/TransitionLink';
 import { AppIcon } from '@/components/portfolio/AppIcon';
+import { ProjectTags } from '@/components/projects/ProjectTags';
 import { PageContainer, Section } from '@/components/ui';
 import { projects } from '@/constants/data/projects';
 import { HOME_PAGE_CONTENT } from '@/constants/pages/home.constants';
@@ -21,23 +22,30 @@ export const FeaturedWork = () => (
             {featured.title}
           </h2>
         </div>
-        <Link
+        <TransitionLink
           className="inline-flex min-h-11 w-max items-center gap-2 text-[13px] font-semibold text-primary hover:text-primary-hover"
           href={ROUTES.projects}
         >
           {featured.viewAllLabel} <AppIcon name="arrow-right" className="size-4" />
-        </Link>
+        </TransitionLink>
       </div>
 
-      <article className="mt-10 overflow-hidden rounded-[30px] border border-border bg-surface shadow-feature">
+      <article
+        className="mt-10 overflow-hidden rounded-[30px] border border-border bg-surface shadow-feature"
+        data-motion-reveal=""
+      >
         <div className="grid wide:grid-cols-[.86fr_1.14fr] desktop:grid-cols-[.82fr_1.18fr]">
           <div className="flex flex-col p-6 sm:p-9 desktop:p-11">
             <span className="w-max rounded-full bg-primary-soft px-3 py-1.5 text-[11px] font-bold tracking-[.08em] text-primary uppercase">
               {servora.category}
             </span>
-            <h3 className="mt-5 text-[clamp(1.625rem,2.75vw,2.25rem)] leading-none font-semibold tracking-[-.05em] text-foreground">
+            <h3
+              {...projectPart(servora.slug, 'title')}
+              className="mt-5 text-[clamp(1.625rem,2.75vw,2.25rem)] leading-none font-semibold tracking-[-.05em] text-foreground"
+            >
               {servora.name}
             </h3>
+            <ProjectTags project={servora} />
             <p className="mt-5 text-[15px] leading-[1.7] text-foreground-secondary sm:text-[16px]">
               {servora.description}
             </p>
@@ -50,12 +58,12 @@ export const FeaturedWork = () => (
               ))}
             </ul>
             <div className="mt-8 flex flex-wrap gap-3 desktop:mt-auto desktop:pt-9">
-              <Link
+              <TransitionLink
                 className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-foreground px-4 text-[13px] font-semibold text-primary-foreground transition hover:bg-primary"
                 href={ROUTES.project(servora.slug)}
               >
                 {featured.projectActionLabel} <AppIcon name="arrow-right" className="size-4" />
-              </Link>
+              </TransitionLink>
               <a
                 className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border-strong px-4 text-[13px] font-semibold text-foreground transition hover:bg-surface-muted"
                 href={servora.caseStudy.liveDemoHref}
@@ -67,8 +75,14 @@ export const FeaturedWork = () => (
             </div>
           </div>
           <div className="min-h-[320px] bg-primary-soft/55 p-5 sm:min-h-[420px] sm:p-8 desktop:min-h-[500px] desktop:p-10">
-            <div className="h-full min-h-[280px] overflow-hidden rounded-[22px] border border-primary-muted bg-foreground p-3 shadow-feature sm:min-h-[360px] sm:p-5 desktop:min-h-[420px]">
-              <ProjectMock variant={servora.mockVariant} />
+            <div
+              {...projectPart(servora.slug, 'art')}
+              data-motion-preview=""
+              className="h-full min-h-[280px] overflow-hidden rounded-[22px] border border-primary-muted bg-foreground p-3 shadow-feature sm:min-h-[360px] sm:p-5 desktop:min-h-[420px]"
+            >
+              <div data-motion-preview-art="" className="h-full">
+                <ProjectMock variant={servora.mockVariant} />
+              </div>
             </div>
           </div>
         </div>
@@ -76,12 +90,15 @@ export const FeaturedWork = () => (
 
       {secondaryProject ? (
         <div className="mt-6 grid gap-6 wide:grid-cols-[1.05fr_.95fr]">
-          <Link
+          <TransitionLink
             href={ROUTES.project(secondaryProject.slug)}
             className="group grid overflow-hidden rounded-[24px] border border-border bg-surface transition hover:border-border-strong hover:shadow-card motion-safe:hover:-translate-y-0.5 sm:grid-cols-[.9fr_1.1fr]"
           >
             <div className="min-h-[220px] bg-secondary-soft p-5">
-              <div className="h-full min-h-[180px] overflow-hidden rounded-[16px] bg-foreground p-3">
+              <div
+                {...projectPart(secondaryProject.slug, 'art')}
+                className="h-full min-h-[180px] overflow-hidden rounded-[16px] bg-foreground p-3"
+              >
                 <ProjectMock variant={secondaryProject.mockVariant} />
               </div>
             </div>
@@ -89,9 +106,13 @@ export const FeaturedWork = () => (
               <span className="text-[11px] font-bold tracking-[.1em] text-secondary uppercase">
                 {secondaryProject.category}
               </span>
-              <h3 className="mt-3 text-[26px] font-semibold tracking-[-.04em] text-foreground">
+              <h3
+                {...projectPart(secondaryProject.slug, 'title')}
+                className="mt-3 text-[26px] font-semibold tracking-[-.04em] text-foreground"
+              >
                 {secondaryProject.name}
               </h3>
+              <ProjectTags project={secondaryProject} />
               <p className="mt-3 text-[13px] leading-[1.65] text-foreground-secondary">
                 {secondaryProject.description}
               </p>
@@ -100,7 +121,7 @@ export const FeaturedWork = () => (
                 <AppIcon name="arrow-right" className="size-4 transition-transform group-hover:translate-x-1" />
               </span>
             </div>
-          </Link>
+          </TransitionLink>
 
           <article className="rounded-[24px] border border-border bg-surface-muted p-6">
             <p className="text-[11px] font-bold tracking-[.12em] text-secondary uppercase">
@@ -112,12 +133,12 @@ export const FeaturedWork = () => (
             <p className="mt-4 text-[13px] leading-[1.65] text-foreground-secondary">
               {HOME_PAGE_CONTENT.approach.description}
             </p>
-            <Link
+            <TransitionLink
               className="mt-5 inline-flex min-h-11 items-center gap-2 text-[13px] font-semibold text-primary"
               href={HOME_PAGE_CONTENT.approach.actionHref}
             >
               {HOME_PAGE_CONTENT.approach.actionLabel} <AppIcon name="arrow-right" className="size-4" />
-            </Link>
+            </TransitionLink>
           </article>
         </div>
       ) : null}

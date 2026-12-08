@@ -6,7 +6,7 @@ import { ROUTES } from '@/constants/routes';
 import { siteConfig } from '@/constants/site';
 
 export const AboutPageContent = () => (
-  <main id="main-content" tabIndex={-1} className="min-h-screen bg-page text-foreground">
+  <main id="main-content" tabIndex={-1} className="min-h-screen bg-page text-foreground" data-portfolio-motion="inner">
     <Section className="pt-16 sm:pt-24 lg:pt-28">
       <PageContainer>
         <div className="grid gap-12 lg:grid-cols-[.86fr_1.14fr] lg:items-start lg:gap-16">

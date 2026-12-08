@@ -1,6 +1,7 @@
 import Image from 'next/image';
 
-import { AppIcon } from '@/components/portfolio/AppIcon';
+import { MagneticButton } from '@/components/motion/MagneticButton';
+import { SplitHeading } from '@/components/motion/SplitHeading';
 import { ExpertiseIcon } from '@/components/portfolio/ExpertiseIcon';
 import { ActionLink, PageContainer, Section, TextLink } from '@/components/ui';
 import { HOME_EXPERTISE, HOME_PAGE_CONTENT } from '@/constants/pages/home.constants';
@@ -22,25 +23,25 @@ export const LandingHero = () => (
             <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />
             {hero.eyebrow}
           </p>
-          <h1 className="max-w-[780px] text-[clamp(2.25rem,5.25vw,4rem)] leading-[1.04] font-semibold tracking-[-.05em] text-foreground">
-            {hero.title}
-          </h1>
+          <SplitHeading
+            text={hero.title}
+            className="max-w-[780px] text-[clamp(2.25rem,5.25vw,4rem)] leading-[1.04] font-semibold tracking-[-.05em] text-foreground"
+          />
           <p className="mt-6 max-w-[680px] text-[16px] leading-[1.7] text-foreground-secondary sm:text-[18px]">
             {hero.description}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <ActionLink className="min-h-12 px-5" href={hero.primaryAction.href}>
-              {hero.primaryAction.label}
-            </ActionLink>
-            <a
-              className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-border-strong bg-surface px-5 text-[14px] font-semibold text-foreground transition hover:border-primary-muted hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-              href={hero.secondaryAction.href}
-              download
-            >
-              {hero.secondaryAction.label}
-              <AppIcon name="arrow-down" className="size-4" />
-            </a>
+          <div className="mt-8 flex flex-wrap items-center gap-3" data-motion-press-group="">
+            <MagneticButton>
+              <ActionLink className="min-h-12 px-5" href={hero.primaryAction.href}>
+                {hero.primaryAction.label}
+              </ActionLink>
+            </MagneticButton>
+            <MagneticButton>
+              <ActionLink className="min-h-12 px-5" href={hero.secondaryAction.href} variant="secondary" download>
+                {hero.secondaryAction.label}
+              </ActionLink>
+            </MagneticButton>
             <TextLink className="min-h-12 px-2" href={hero.tertiaryAction.href} external>
               {hero.tertiaryAction.label}
             </TextLink>
@@ -49,8 +50,13 @@ export const LandingHero = () => (
 
         <div className="relative mx-auto w-full max-w-[520px] wide:col-start-2 wide:row-span-2 wide:row-start-1 wide:self-center">
           <div className="absolute -inset-5 -z-10 rounded-[40px] bg-primary-soft/70" aria-hidden="true" />
-          <figure className="relative m-0 aspect-[4/4.7] overflow-hidden rounded-feature bg-surface-muted shadow-feature">
+          <figure
+            data-motion-entrance=""
+            data-motion-preview=""
+            className="relative m-0 aspect-[4/4.7] overflow-hidden rounded-feature bg-surface-muted shadow-feature"
+          >
             <Image
+              data-motion-preview-art=""
               src="/kuldip-hero-composite-v4.png"
               alt={hero.portraitAlt}
               fill
@@ -68,6 +74,7 @@ export const LandingHero = () => (
         <ul
           className="grid max-w-[680px] list-none gap-5 border-t border-border pt-6 sm:grid-cols-3 wide:col-start-1 wide:row-start-2"
           aria-label={HOME_PAGE_CONTENT.expertiseLabel}
+          data-motion-stagger=""
         >
           {HOME_EXPERTISE.map(({ label, icon }) => (
             <li className="flex items-center gap-3" key={label}>
@@ -75,7 +82,7 @@ export const LandingHero = () => (
                 className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary"
                 aria-hidden="true"
               >
-                <ExpertiseIcon icon={icon} />
+                <ExpertiseIcon icon={icon} className="size-6" />
               </span>
               <span className="text-[13px] leading-[1.35] font-semibold text-foreground-secondary">{label}</span>
             </li>

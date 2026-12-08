@@ -1,5 +1,4 @@
-import Link from 'next/link';
-
+import { TransitionLink } from '@/components/motion/TransitionLink';
 import { AppIcon } from '@/components/portfolio/AppIcon';
 import { PageContainer } from '@/components/ui';
 import { ABOUT_PAGE_CONTENT } from '@/constants/pages/about.constants';
@@ -26,13 +25,13 @@ export const LandingAbout = () => (
         <p className="mt-3 max-w-[600px] text-base leading-7 text-foreground-secondary">
           {ABOUT_PAGE_CONTENT.story[1]}
         </p>
-        <Link
+        <TransitionLink
           className="group mt-6 inline-flex min-h-11 items-center gap-3 rounded-lg border border-border-strong px-4 text-sm font-semibold text-primary transition-colors hover:border-primary-muted hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           href={ROUTES.about}
         >
           {HOME_PAGE_CONTENT.about.actionLabel}
           <AppIcon name="arrow-right" className="size-4 transition-transform motion-safe:group-hover:translate-x-0.5" />
-        </Link>
+        </TransitionLink>
       </div>
 
       <div className="rounded-card border border-border bg-page p-5 sm:p-7">
@@ -45,7 +44,7 @@ export const LandingAbout = () => (
           </span>
           {ABOUT_PAGE_CONTENT.sections.focusLabel}
         </h3>
-        <ul className="mt-3 list-none divide-y divide-border p-0">
+        <ul className="mt-3 list-none divide-y divide-border p-0" data-motion-stagger="">
           {ABOUT_PAGE_CONTENT.focus.map((focus) => (
             <li
               className="flex items-start gap-3 py-3 text-sm leading-6 text-foreground-secondary last:pb-0"

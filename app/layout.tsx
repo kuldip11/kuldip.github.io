@@ -1,4 +1,5 @@
 import { PortfolioChat } from '@/components/chat/PortfolioChat';
+import { motionCSS } from '@/components/motion/tokens';
 import { ThemeScript } from '@/components/theme/ThemeScript';
 import { siteConfig } from '@/constants/site';
 
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
 
 const RootLayout = ({ children }: Readonly<{ children: React.ReactNode }>) => {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html style={motionCSS as React.CSSProperties} lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <ThemeScript />
       </head>

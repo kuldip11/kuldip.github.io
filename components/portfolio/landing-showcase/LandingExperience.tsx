@@ -69,12 +69,15 @@ export const LandingExperience = () => (
           {education.degree} · {education.detail}
         </p>
         <a
-          className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:text-primary-hover"
+          className="group mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:text-primary-hover"
           href={content.actionHref}
           download
         >
           {content.actionLabel}
-          <AppIcon name="arrow-down" className="size-4" />
+          <AppIcon
+            name="arrow-down"
+            className="size-5 motion-safe:transition-transform motion-safe:group-hover:translate-y-1 motion-safe:group-focus-visible:translate-y-1"
+          />
         </a>
       </div>
     </PageContainer>

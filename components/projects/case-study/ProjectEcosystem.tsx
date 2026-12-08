@@ -31,7 +31,7 @@ export const ProjectEcosystem = ({ ecosystem }: { ecosystem?: ProjectEcosystemDe
             </div>
           </div>
 
-          <div className="relative mt-5 grid gap-3 sm:grid-cols-2">
+          <div className="relative mt-5 grid gap-3 sm:grid-cols-2" data-motion-stagger="">
             {ecosystem.nodes.map((node) => (
               <article className="rounded-[18px] border border-border bg-surface p-4" key={node.label}>
                 <div className="flex items-start gap-3">
